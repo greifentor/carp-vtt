@@ -13,7 +13,7 @@ import lombok.Generated;
 @Generated
 public class TokenBattleMapPartyScenarioImpl implements TokenBattleMapPartyScenario {
 
-	private Token tokenId;
+	private UUID tokenId;
 	private UUID battleMapId;
 	private int counter;
 	private int fieldX;

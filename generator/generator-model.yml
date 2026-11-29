@@ -131,7 +131,7 @@ classes:
               value: java.math.BigDecimal
   - name: DndTokenData
     attributes:
-      - name: hitPoints
+      - name: maxHitPoints
         properties:
           - name: nullable
             value: false

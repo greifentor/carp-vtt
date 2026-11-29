@@ -16,7 +16,7 @@ public class BattleMapListCellRenderer implements ListCellRenderer<BattleMap> {
 		boolean isSelected,
 		boolean cellHasFocus
 	) {
-		JLabel label = new JLabel(value.getName());
+		JLabel label = new JLabel(value != null ? value.getName() : "<...>");
 		if (isSelected) {
 			label.setBackground(list.getSelectionBackground());
 			label.setForeground(list.getSelectionForeground());

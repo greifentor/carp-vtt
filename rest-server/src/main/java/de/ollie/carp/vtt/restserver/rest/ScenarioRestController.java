@@ -26,11 +26,16 @@ public class ScenarioRestController implements ScenarioApi {
 
 	@Override
 	public ResponseEntity<ScenarioDto> updateScenario(ScenarioDto dto) {
-		checkRights(dto.getOwner());
-		service.findById(dto.getId()).ifPresent(persisted -> checkRights(persisted.getOwner()));
-		Scenario model = dtoMapper.toModel(dto);
-		model = service.updateScenario(model);
-		return ResponseEntity.ofNullable(dtoMapper.toDto(model));
+		try {
+			checkRights(dto.getOwner());
+			service.findById(dto.getId()).ifPresent(persisted -> checkRights(persisted.getOwner()));
+			Scenario model = dtoMapper.toModel(dto);
+			model = service.updateScenario(model);
+			return ResponseEntity.ofNullable(dtoMapper.toDto(model));
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new RuntimeException("SERVER EXCEPTION", e);
+		}
 	}
 
 	@Override

@@ -31,12 +31,15 @@ class Migrator {
 
 	@PostConstruct
 	void postConstruct() {
+		System.out.println("Initializing");
 		int page = 0;
 		List<ImageDTO> l = imageRestClient.findAllImages(page, 50);
+		System.out.println("Read page: " + page);
 		while (!l.isEmpty()) {
 			l.stream().filter(this::isToMigrate).forEach(this::saveImage);
 			System.out.println("Page " + page + " transferred");
 			l = imageRestClient.findAllImages(++page, 50);
+			System.out.println("Read page: " + page);
 		}
 	}
 
@@ -78,7 +81,7 @@ class Migrator {
 
 	private DndTokenData toDndTokenData(DndDataDTO dndDataDto, UUID id) {
 		DndTokenData dndTokenData = new DndTokenDataImpl();
-		dndTokenData.setHitPoints(dndDataDto.getMaxHitpoints());
+		dndTokenData.setMaxHitPoints(dndDataDto.getMaxHitpoints());
 		dndTokenData.setId(id);
 		return dndTokenData;
 	}

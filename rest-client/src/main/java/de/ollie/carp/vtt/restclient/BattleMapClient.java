@@ -46,11 +46,11 @@ public class BattleMapClient {
 	}
 
 	public void removeBattleMap(UUID idToDelete) {
-		// try {
-		// BattleMapApi api = getApiClient();
-		// api.removeBattleMap(idToDelete);
-		// } catch (ApiException ae) {
-		// throw new UploadException("battleMap upload error: " + ae.getMessage());
-		// }
+		try {
+			BattleMapApi api = getApiClient();
+			api.removeBattleMap(idToDelete);
+		} catch (ApiException ae) {
+			throw new UploadException("battleMap upload error: " + ae.getMessage());
+		}
 	}
 }

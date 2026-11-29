@@ -7,12 +7,7 @@ import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.ObjectFactory;
 
-/**
- * GENERATED CODE - DO NOT TOUCH
- *
- * Remove this comment to suspend class from generation process.
- */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = { BattleMapDboMapper.class, PartyDboMapper.class, ScenarioDboMapper.class })
 public interface BattleMapPartyScenarioDboMapper {
 	BattleMapPartyScenario toModel(BattleMapPartyScenarioDbo dbo);
 

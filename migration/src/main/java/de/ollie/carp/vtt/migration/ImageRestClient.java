@@ -21,6 +21,7 @@ public class ImageRestClient {
 	public List<ImageDTO> findAllImages(int pageNumber, int pageSize) {
 		String url =
 			BASE_URL.replace("{port}", "" + configuration.getPort()) + "?pageNumber={pageNumber}&pageSize={pageSize}";
+		System.out.println("GET " + url);
 		ResponseEntity<List<ImageDTO>> response = restTemplate.exchange(
 			url,
 			HttpMethod.GET,

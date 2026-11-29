@@ -13,6 +13,6 @@ import lombok.Generated;
 @Generated
 public class DndTokenDataImpl implements DndTokenData {
 
-	private int hitPoints;
+	private int maxHitPoints;
 	private UUID id;
 }

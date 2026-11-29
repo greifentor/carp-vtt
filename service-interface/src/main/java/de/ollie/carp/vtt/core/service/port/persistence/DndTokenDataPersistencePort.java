@@ -15,7 +15,7 @@ import lombok.Generated;
 @Generated
 @Named
 public interface DndTokenDataPersistencePort {
-	DndTokenData create(int hitPoints);
+	DndTokenData create(int maxHitPoints);
 
 	void deleteById(UUID id);
 

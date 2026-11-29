@@ -10,9 +10,9 @@ import lombok.Generated;
  */
 @Generated
 public interface DndTokenData {
-	int getHitPoints();
+	int getMaxHitPoints();
 	UUID getId();
 
-	void setHitPoints(int hitPoints);
+	void setMaxHitPoints(int maxHitPoints);
 	void setId(UUID id);
 }

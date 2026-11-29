@@ -21,8 +21,8 @@ import lombok.experimental.Accessors;
 @Table(name = "DND_TOKEN_DATA")
 public class DndTokenDataDbo {
 
-	@Column(name = "HIT_POINTS", nullable = false)
-	private int hitPoints;
+	@Column(name = "MAX_HIT_POINTS", nullable = false)
+	private int maxHitPoints;
 
 	@Id
 	@Column(name = "ID", nullable = false)

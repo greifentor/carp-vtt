@@ -1,6 +1,5 @@
 package de.ollie.carp.vtt.restserver.rest;
 
-import de.ollie.carp.vtt.core.service.TokenMapDataService;
 import de.ollie.carp.vtt.graphics.manager.GraphicsManager;
 import de.ollie.carp.vtt.graphics.manager.model.TokenMap;
 import de.ollie.carp.vtt.graphics.manager.model.TokenMap.MapToken;
@@ -24,7 +23,8 @@ public class ImageRestController implements ImageApi {
 	private final GraphicsManager graphicsManager;
 	private final PartyService partyService;
 	private final TokenService tokenService;
-	private final TokenMapDataService tokenDataService;
+
+	// private final TokenMapDataService tokenDataService;
 
 	@Override
 	public ResponseEntity<Resource> getBattleMapRendered(UUID battleMapId, UUID partyId, UUID scenarioId) {
@@ -74,26 +74,30 @@ public class ImageRestController implements ImageApi {
 
 	private TokenMap createTokenMap(UUID battleMapId, UUID partyId, UUID scenarioId) {
 		TokenMap tokenMap = new TokenMap();
-		//		tokenDataService
-		//			.findAllBy(battleMapId, partyId, scenarioId)
-		//			.forEach(td -> {
-		//				MapTokenId id = new MapTokenId(td.getMapTokenId());
-		//				System.out.println("Token-Id: " + td.getId());
-		//				de.ollie.carp.vtt.restserver.core.service.model.Token token = tokenService.findById(td.getId()).get();
-		//				TokenPaintManager tokenPaintManager = null;
-		//				Party party = partyService
-		//					.findById(partyId)
-		//					.orElseThrow(() -> new NoSuchElementException("No party found with id: " + partyId));
-		//				DndTokenBattleMapPartyScenarioData dtbmps = new DndTokenBattleMapPartyScenarioDataImpl();
-		//				dtbmps.setCurrentHitPoints(75);
-		//				if (party.getRuleSystem() == RuleSystem.DND) {
-		//					tokenPaintManager = new DndTokenPaintManager(dtbmps, 75, td.getTokenSize());
-		//				}
-		//				tokenMap.put(
-		//					id,
-		//					new MapToken(td, td.getCounter(), id, td.isSelected(), td.getCoordinates(), tokenPaintManager)
-		//				);
-		//			});
+		// tokenDataService
+		// .findAllBy(battleMapId, partyId, scenarioId)
+		// .forEach(td -> {
+		// MapTokenId id = new MapTokenId(td.getMapTokenId());
+		// System.out.println("Token-Id: " + td.getId());
+		// de.ollie.carp.vtt.restserver.core.service.model.Token token =
+		// tokenService.findById(td.getId()).get();
+		// TokenPaintManager tokenPaintManager = null;
+		// Party party = partyService
+		// .findById(partyId)
+		// .orElseThrow(() -> new NoSuchElementException("No party found with id: " +
+		// partyId));
+		// DndTokenBattleMapPartyScenarioData dtbmps = new
+		// DndTokenBattleMapPartyScenarioDataImpl();
+		// dtbmps.setCurrentHitPoints(75);
+		// if (party.getRuleSystem() == RuleSystem.DND) {
+		// tokenPaintManager = new DndTokenPaintManager(dtbmps, 75, td.getTokenSize());
+		// }
+		// tokenMap.put(
+		// id,
+		// new MapToken(td, td.getCounter(), id, td.isSelected(), td.getCoordinates(),
+		// tokenPaintManager)
+		// );
+		// });
 		return tokenMap;
 	}
 }

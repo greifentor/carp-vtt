@@ -25,7 +25,7 @@ public class DndTokenDataPersistenceJpaAdapter implements DndTokenDataPersistenc
 	private final DndTokenDataDboRepository repository;
 
 	@Override
-	public DndTokenData create(int hitPoints) {
+	public DndTokenData create(int maxHitPoints) {
 		// TODO Auto-generated method stub
 		return null;
 	}
