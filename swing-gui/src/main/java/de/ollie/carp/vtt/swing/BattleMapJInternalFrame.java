@@ -13,11 +13,7 @@ import de.ollie.carp.vtt.core.service.UuidService;
 import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.core.service.model.Coordinates;
 import de.ollie.carp.vtt.core.service.model.CoordinatesInfoProvider;
-import de.ollie.carp.vtt.core.service.model.Party;
-import de.ollie.carp.vtt.core.service.model.PartyImpl;
 import de.ollie.carp.vtt.core.service.model.RuleSystem;
-import de.ollie.carp.vtt.core.service.model.Scenario;
-import de.ollie.carp.vtt.core.service.model.ScenarioImpl;
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.TokenMapData;
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionRemoveEvent;
@@ -39,7 +35,6 @@ import java.awt.event.MouseEvent;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
-import java.util.UUID;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -53,9 +48,6 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class BattleMapJInternalFrame extends JInternalFrame implements ActionListener, MapPanel.Observer {
-
-	private static final Party DUMMY_PARTY = new PartyImpl();
-	private static final Scenario DUMMY_SCENARIO = new ScenarioImpl();
 
 	private final JDesktopPane desktopPane;
 	private final BattleMapPartyScenario battleMapPartyScenario;
@@ -81,9 +73,6 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 	private transient TokenMap tokenMap = new TokenMap();
 
 	public BattleMapJInternalFrame prepare() {
-		DUMMY_PARTY.setId(UUID.fromString("d95b7312-5669-4ee5-9299-4516034f46d8"));
-		DUMMY_PARTY.setRuleSystem(RuleSystem.NONE);
-		DUMMY_SCENARIO.setId(UUID.fromString("60d8b44d-f60f-4b04-b9bb-133b3335db0f"));
 		desktopPane.add(this);
 		setClosable(true);
 		setIconifiable(true);
@@ -173,7 +162,7 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 		tokenData.forEach(td -> {
 			MapTokenId id = new MapTokenId(td.getId());
 			TokenPaintManager tokenPaintManager = null;
-			if (DUMMY_PARTY.getRuleSystem() == RuleSystem.DND) {
+			if (battleMapPartyScenario.getParty().getRuleSystem() == RuleSystem.DND) {
 				// TODO
 			}
 			tokenMap.put(
@@ -199,8 +188,8 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 			battleMapPartyScenario.getBattleMap(),
 			mapToken.getCounter(),
 			coordinates,
-			DUMMY_PARTY,
-			DUMMY_SCENARIO,
+			battleMapPartyScenario.getParty(),
+			battleMapPartyScenario.getScenario(),
 			selected
 		);
 		tokenPositionService.updateTokenPosition(event);
@@ -224,7 +213,7 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 		// DUMMY_SCENARIO,
 		// selected
 		// );
-		if (DUMMY_PARTY.getRuleSystem() == RuleSystem.DND) {
+		if (battleMapPartyScenario.getParty().getRuleSystem() == RuleSystem.DND) {
 			// DndTokenPaintManager dtpm = (DndTokenPaintManager)
 			// mapToken.getTokenPaintManager();
 			// dtpm.decreaseHitPoints(10);

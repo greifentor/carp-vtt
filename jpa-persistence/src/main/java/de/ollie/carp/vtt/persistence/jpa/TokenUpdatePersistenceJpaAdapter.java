@@ -9,16 +9,21 @@ import de.ollie.carp.vtt.core.service.model.TokenMapDataImpl;
 import de.ollie.carp.vtt.core.service.model.TokenMapPartyScenario;
 import de.ollie.carp.vtt.core.service.port.persistence.TokenUpdatePersistencePort;
 import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapDbo;
+import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapPartyScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.PartyDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.ScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.TokenDbo;
+import de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapDataDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapPartyScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.mapper.TokenDboMapper;
+import de.ollie.carp.vtt.persistence.jpa.mapper.TokenMapDataDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.mapper.TokenMapPartyScenarioDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapDboRepository;
+import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapPartyScenarioDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.PartyDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.ScenarioDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenDboRepository;
+import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapDataDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapPartyScenarioDboRepository;
 import jakarta.inject.Named;
 import java.util.List;
@@ -31,10 +36,13 @@ import lombok.RequiredArgsConstructor;
 public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistencePort {
 
 	private final BattleMapDboRepository battleMapDboRepository;
+	private final BattleMapPartyScenarioDboRepository battleMapPartyScenarioDboRepository;
 	private final PartyDboRepository partyDboRepository;
 	private final ScenarioDboRepository scenarioDboRepository;
 	private final TokenDboRepository tokenDboRepository;
 	private final TokenDboMapper tokenDboMapper;
+	private final TokenMapDataDboMapper tokenMapDataDboMapper;
+	private final TokenMapDataDboRepository tokenMapDataDboRepository;
 	private final TokenMapPartyScenarioDboRepository tokenMapPartyScenarioDboRepository;
 	private final TokenMapPartyScenarioDboMapper tokenMapPartyScenarioDboMapper;
 
@@ -64,7 +72,7 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 		ScenarioDbo scenarioDbo = scenarioDboRepository
 			.findById(scenarioId)
 			.orElseThrow(() -> new NoSuchElementException("Scenario with id not found: " + scenarioId));
-		List<TokenMapPartyScenarioDbo> dbos = tokenMapPartyScenarioDboRepository.findAllByAndBattleMapAndPartyAndScenario(
+		List<TokenMapDataDbo> dbos = battleMapPartyScenarioDboRepository.findAllByAndBattleMapPartyScenario(
 			mapDbo,
 			partyDbo,
 			scenarioDbo
@@ -92,51 +100,38 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 	public UUID updateTokenPosition(
 		UUID id,
 		UUID tokenId,
-		UUID battleMapId,
-		UUID partyId,
-		UUID scenarioId,
+		UUID battleMapPartyScenarioId,
 		CoordinatesInfoProvider coordinates,
 		int counter
 	) {
+		ensure(battleMapPartyScenarioId != null, "battle map party scenario id can not be null!");
 		ensure(coordinates != null, "coordinates can not be null!");
 		ensure(id != null, "id can not be null!");
-		ensure(battleMapId != null, "battle map id can not be null!");
-		ensure(partyId != null, "party id can not be null!");
-		ensure(scenarioId != null, "scenario id can not be null!");
 		ensure(tokenId != null, "token id can not be null!");
-		BattleMapDbo battleMapDbo = battleMapDboRepository
-			.findById(battleMapId)
-			.orElseThrow(() -> new NoSuchElementException("Battle Map with id not found: " + battleMapId));
-		PartyDbo partyDbo = partyDboRepository
-			.findById(partyId)
-			.orElseThrow(() -> new NoSuchElementException("Party with id not found: " + partyId));
-		ScenarioDbo scenarioDbo = scenarioDboRepository
-			.findById(scenarioId)
-			.orElseThrow(() -> new NoSuchElementException("Scenario with id not found: " + scenarioId));
+		BattleMapPartyScenarioDbo battleMapPartyScenarioDbo = battleMapPartyScenarioDboRepository
+			.findById(battleMapPartyScenarioId)
+			.orElseThrow(() -> new NoSuchElementException("Battle Map with id not found: " + battleMapPartyScenarioId));
 		TokenDbo tokenDbo = tokenDboRepository
 			.findById(tokenId)
 			.orElseThrow(() -> new NoSuchElementException("Token with id not found: " + tokenId));
 		System.out.println("id -   " + id);
-		return tokenMapPartyScenarioDboRepository
+		return tokenMapDataDboRepository
 			.findById(id)
 			.map(tmps -> {
 				System.out.println("read - " + tmps.getId());
 				tmps.setFieldX(coordinates.getFieldX()).setFieldY(coordinates.getFieldY());
-				tokenMapPartyScenarioDboRepository.save(tmps);
+				tokenMapDataDboRepository.save(tmps);
 				return id;
 			})
 			.orElseGet(() -> {
-				TokenMapPartyScenarioDbo tmps = new TokenMapPartyScenarioDbo()
+				TokenMapDataDbo tmps = new TokenMapDataDbo()
 					.setId(id)
 					.setCounter(counter)
 					.setFieldX(coordinates.getFieldX())
 					.setFieldY(coordinates.getFieldY())
-					.setBattleMap(battleMapDbo)
-					.setParty(partyDbo)
-					.setScenario(scenarioDbo)
-					.setToken(tokenDbo);
+					.setBattleMapPartyScenario(battleMapPartyScenarioDbo);
 				System.out.println("new -  " + tmps.getId());
-				tokenMapPartyScenarioDboRepository.save(tmps);
+				tokenMapDataDboRepository.save(tmps);
 				return id;
 			});
 	}

@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.swing.component;
 
+import static de.ollie.baselib.util.Check.ensure;
 import static de.ollie.carp.vtt.swing.SwingConstants.HGAP;
 import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
@@ -7,8 +8,10 @@ import de.ollie.carp.vtt.core.service.BattleMapPartyScenarioService;
 import de.ollie.carp.vtt.core.service.BattleMapService;
 import de.ollie.carp.vtt.core.service.PartyService;
 import de.ollie.carp.vtt.core.service.ScenarioService;
+import de.ollie.carp.vtt.core.service.UuidService;
 import de.ollie.carp.vtt.core.service.model.BattleMap;
 import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
+import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenarioImpl;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.swing.BattleMapListCellRenderer;
@@ -41,6 +44,7 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 	private final Observer observer;
 	private final PartyService partyService;
 	private final ScenarioService scenarioService;
+	private final UuidService uuidService;
 
 	private BattleMapPartyScenarioTable tableBattleMapPartyScenario;
 	private JButton buttonCancel;
@@ -56,6 +60,7 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 		BattleMapPartyScenarioService battleMapPartyScenarioService,
 		PartyService partyService,
 		ScenarioService scenarioService,
+		UuidService uuidService,
 		Observer observer
 	) {
 		super(owner, "Select BattleMap for Party & Scenario", true);
@@ -64,6 +69,7 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 		this.observer = observer;
 		this.partyService = partyService;
 		this.scenarioService = scenarioService;
+		this.uuidService = uuidService;
 		setContentPane(createMainPanel());
 		pack();
 		int x = owner.getX() + (owner.getWidth() - getWidth()) / 2;
@@ -105,27 +111,29 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 	}
 
 	private JComboBox<Party> createPartyComboBox() {
-		JComboBox<Party> cb = new JComboBox<>();
+		comboBoxParties = new JComboBox<>();
 		List<Party> parties = partyService.listPartys();
-		cb.setModel(new DefaultComboBoxModel<Party>(parties.toArray(new Party[parties.size()])));
-		cb.setRenderer(new PartyListCellRenderer());
-		return cb;
+		comboBoxParties.setModel(new DefaultComboBoxModel<Party>(parties.toArray(new Party[parties.size()])));
+		comboBoxParties.setRenderer(new PartyListCellRenderer());
+		return comboBoxParties;
 	}
 
 	private JComboBox<Scenario> createScenarioComboBox() {
-		JComboBox<Scenario> cb = new JComboBox<>();
+		comboBoxScenarios = new JComboBox<>();
 		List<Scenario> scenarios = scenarioService.listScenarios();
-		cb.setModel(new DefaultComboBoxModel<Scenario>(scenarios.toArray(new Scenario[scenarios.size()])));
-		cb.setRenderer(new ScenarioListCellRenderer());
-		return cb;
+		comboBoxScenarios.setModel(new DefaultComboBoxModel<Scenario>(scenarios.toArray(new Scenario[scenarios.size()])));
+		comboBoxScenarios.setRenderer(new ScenarioListCellRenderer());
+		return comboBoxScenarios;
 	}
 
 	private JComboBox<BattleMap> createBattleMapComboBox() {
-		JComboBox<BattleMap> cb = new JComboBox<>();
+		comboBoxBattleMaps = new JComboBox<>();
 		List<BattleMap> battleMaps = battleMapService.listBattleMaps();
-		cb.setModel(new DefaultComboBoxModel<BattleMap>(battleMaps.toArray(new BattleMap[battleMaps.size()])));
-		cb.setRenderer(new BattleMapListCellRenderer());
-		return cb;
+		comboBoxBattleMaps.setModel(
+			new DefaultComboBoxModel<BattleMap>(battleMaps.toArray(new BattleMap[battleMaps.size()]))
+		);
+		comboBoxBattleMaps.setRenderer(new BattleMapListCellRenderer());
+		return comboBoxBattleMaps;
 	}
 
 	private JScrollPane createTableBattleMapPartyScenario() {
@@ -179,8 +187,24 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 	}
 
 	private void select() {
+		BattleMapPartyScenario selected;
+		if (tableBattleMapPartyScenario.getSelectedRow() >= 0) {
+			selected = tableBattleMapPartyScenario.getSelectedItem();
+		} else {
+			BattleMap battleMap = (BattleMap) comboBoxBattleMaps.getSelectedItem();
+			Party party = (Party) comboBoxParties.getSelectedItem();
+			Scenario scenario = (Scenario) comboBoxScenarios.getSelectedItem();
+			ensure(battleMap != null, "battle map cannot be null for new battle map party scenario!");
+			ensure(party != null, "party cannot be null for new battle map party scenario!");
+			ensure(battleMap != null, "scenario cannot be null for new battle map party scenario!");
+			selected = new BattleMapPartyScenarioImpl();
+			selected.setId(uuidService.create());
+			selected.setBattleMap(battleMap);
+			selected.setParty(party);
+			selected.setScenario(scenario);
+		}
 		if (observer != null) {
-			observer.battleMapSelected(tableBattleMapPartyScenario.getSelectedItem());
+			observer.battleMapSelected(selected);
 		}
 		setVisible(false);
 		dispose();

@@ -182,6 +182,7 @@ public class ApplicationFrame
 				battleMapPartyScenarioService,
 				partyService,
 				scenarioService,
+				uuidService,
 				selected ->
 					new BattleMapJInternalFrame(
 						desktopPane,
@@ -202,27 +203,6 @@ public class ApplicationFrame
 						.prepare()
 						.setVisible(true)
 			);
-			// BattleMap selectedBattleMap = new BattleMapSelectionDialog(this,
-			// battleMapService.findAll()).getSelectedItem();
-			// if (selectedBattleMap != null) {
-			// new BattleMapJInternalFrame(
-			// desktopPane,
-			// selectedBattleMap,
-			// coordinatesToFieldConverter,
-			// dndTokenDataService,
-			// dndTokenBattleMapPartyScenarioService,
-			// graphicsManager,
-			// partyService,
-			// tokenHitManager,
-			// tokenPositionService,
-			// tokenService,
-			// tokenPositionWebPort,
-			// tokenWebPort,
-			// uuidService
-			// )
-			// .prepare()
-			// .setVisible(true);
-			// }
 		} else if (selectedMenuItem == MenuItemIdentifier.SYNC_BATTLE_MAPS) {
 			battleMapWebPort.synchronizeBattleMaps(
 				(synced, total) -> System.out.println("Battle Map Synced " + synced + " of " + total),

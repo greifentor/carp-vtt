@@ -10,13 +10,16 @@ import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.repository.CrudRepository;
 
+@Deprecated
 public interface TokenMapPartyScenarioDboRepository extends CrudRepository<TokenMapPartyScenarioDbo, UUID> {
+	@Deprecated
 	List<TokenMapPartyScenarioDbo> findAllByAndBattleMapAndPartyAndScenario(
 		BattleMapDbo battleMap,
 		PartyDbo party,
 		ScenarioDbo scenario
 	);
 
+	@Deprecated
 	Optional<TokenMapPartyScenarioDbo> findByTokenAndBattleMapAndPartyAndScenario(
 		TokenDbo token,
 		BattleMapDbo battleMap,
