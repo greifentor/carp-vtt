@@ -13,6 +13,9 @@ import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
 
 #foreach($Import in $Imports)
 import ${Import};
@@ -47,4 +50,9 @@ public interface ${ClassName}PersistencePort {
 	List<${ClassName}> list();
 	
 	${ClassName} update(${ClassName} toSave);
+
+#foreach($Property in ${Class.getPropertiesWithName("persistence-method")})
+	${Property.getValue()};
+
+#end
 }

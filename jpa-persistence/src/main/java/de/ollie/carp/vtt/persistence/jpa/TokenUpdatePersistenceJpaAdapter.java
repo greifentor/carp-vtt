@@ -99,7 +99,6 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 	@Override
 	public UUID updateTokenPosition(
 		UUID id,
-		UUID tokenId,
 		UUID battleMapPartyScenarioId,
 		CoordinatesInfoProvider coordinates,
 		int counter

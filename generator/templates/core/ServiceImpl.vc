@@ -14,15 +14,22 @@ import ${Properties.get("core-port-persistence-package")}.${ClassName}Persistenc
 #if ($Class.hasPropertyWithName("rest-pushes"))
 import ${Properties.get("core-port-web-package")}.${ClassName}WebPort;
 #end
-#if(!$Class.hasPropertyWithName("service-override"))
+#if ($Class.hasPropertyWithName("service-override"))
+import jakarta.inject.Inject;
+#else
 import jakarta.inject.Named;
 #end
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
+#if (!$Class.hasPropertyWithName("service-override"))
 import lombok.RequiredArgsConstructor;
+#end
 #if ($Class.hasPropertyWithName("rest-pushes"))
 import org.springframework.transaction.annotation.Transactional;
+#end
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
 #end
 
 #foreach($Import in $Imports)
@@ -40,11 +47,12 @@ import ${Import};
 @Generated
 #if(!$Class.hasPropertyWithName("service-override"))
 @Named
-#end
 @RequiredArgsConstructor
+#end
 #if($Class.hasPropertyWithName("service-override"))abstract#end class #if($Class.hasPropertyWithName("service-override"))Generated#end${ClassName}ServiceImpl implements ${ClassName}Service {
 
-    #if($Class.hasPropertyWithName("service-override"))protected#else private#end final ${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort;
+	#if ($Class.hasPropertyWithName("service-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("service-override"))protected#else private final#end ${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort;
 	#if ($Class.hasPropertyWithName("rest-pushes"))
 	private final ${ClassName}WebPort ${ClassNameAsAttribute}WebPort;
 	#end

@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort {
+class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort {
 
 	private final BattleMapDboMapper mapper;
 	private final BattleMapDboRepository repository;

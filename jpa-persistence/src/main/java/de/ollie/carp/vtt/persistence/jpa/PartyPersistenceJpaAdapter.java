@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class PartyPersistenceJpaAdapter implements PartyPersistencePort {
+class PartyPersistenceJpaAdapter implements PartyPersistencePort {
 
 	private final PartyDboMapper mapper;
 	private final PartyDboRepository repository;

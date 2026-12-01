@@ -18,7 +18,9 @@ import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
-import lombok.RequiredArgsConstructor;
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
 #if ($Class.hasPropertyWithName("rest-pushes"))
 import org.springframework.transaction.annotation.Transactional;
 #end
@@ -39,10 +41,6 @@ import ${Import};
 @Named
 class ${ClassName}ServiceImpl extends Generated${ClassName}ServiceImpl {
 
-	public ${ClassName}ServiceImpl(${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort) {
-		super(${ClassNameAsAttribute}PersistencePort);
-	}
-
 #foreach($Property in ${Class.getPropertiesWithName("service-method")})
 	@Override
 	public ${Property.getValue()} {
@@ -50,5 +48,4 @@ class ${ClassName}ServiceImpl extends Generated${ClassName}ServiceImpl {
 	}
 
 #end
-
 }

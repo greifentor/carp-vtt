@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class TokenPersistenceJpaAdapter implements TokenPersistencePort {
+class TokenPersistenceJpaAdapter implements TokenPersistencePort {
 
 	private final TokenDboMapper mapper;
 	private final TokenDboRepository repository;

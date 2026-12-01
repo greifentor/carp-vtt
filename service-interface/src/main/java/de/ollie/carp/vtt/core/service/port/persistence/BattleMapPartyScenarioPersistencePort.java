@@ -4,8 +4,10 @@ import de.ollie.carp.vtt.core.service.model.BattleMap;
 import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.Scenario;
+import de.ollie.carp.vtt.core.service.model.TokenMapData;
 import jakarta.inject.Named;
 import java.util.List;
+import java.util.Optional;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.Generated;
@@ -27,4 +29,6 @@ public interface BattleMapPartyScenarioPersistencePort {
 	List<BattleMapPartyScenario> list();
 
 	BattleMapPartyScenario update(BattleMapPartyScenario toSave);
+
+	Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario);
 }

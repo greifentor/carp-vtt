@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
+class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
 
 	private final ScenarioDboMapper mapper;
 	private final ScenarioDboRepository repository;

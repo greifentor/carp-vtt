@@ -8,6 +8,9 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.Query;
+#foreach($Import in ${Class.getPropertiesWithName("repository-import")})
+import ${Import.getValue()};
+#end
 
 #foreach($Import in $Imports)
 import ${Import};
@@ -33,5 +36,9 @@ public interface ${ClassName}DboRepository extends JpaRepository<${ClassName}Dbo
 #foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
 
 	List<${ClassName}Dbo> findAllBy${Attribute.getNameCamelCase()}(${Attribute.getTypeName()}Dbo ${Attribute.getName()});
+#end
+#foreach($Property in ${Class.getPropertiesWithName("repository-method")})
+
+	${Property.getValue()};
 #end
 }

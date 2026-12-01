@@ -155,10 +155,20 @@ generators:
         value: jpa-persistence/src/main/java
   - type: CLASS
     package: de.ollie.carp.vtt.persistence.jpa
+    unit-name-processing: ${UnitName} Generated${UnitName} classModel Load persistence-override HasProperty DropLastIfTrue
     suppress-when: classModel Load suppress-persistence HasProperty
     target-file-name: ${UnitName}PersistenceJpaAdapter
     path: generator
     template: templates/jpa/PersistenceAdapter.vc
+    properties:
+      - name: target-path
+        value: jpa-persistence/src/main/java
+  - type: CLASS
+    generate-when: classModel Load persistence-override HasProperty
+    package: de.ollie.carp.vtt.persistence.jpa
+    target-file-name: ${UnitName}PersistenceJpaAdapter
+    path: generator
+    template: templates/jpa/OverridePersistenceAdapter.vc
     properties:
       - name: target-path
         value: jpa-persistence/src/main/java

@@ -13,13 +13,5 @@ public interface TokenUpdatePersistencePort {
 
 	List<TokenMapData> findAllByMapPartyScenario(UUID mapId, UUID partyId, UUID scenarioId);
 
-	UUID updateTokenPosition(
-		UUID id,
-		UUID tokenId,
-		UUID mapId,
-		UUID partyId,
-		UUID scenarioId,
-		CoordinatesInfoProvider coordinates,
-		int counter
-	);
+	UUID updateTokenPosition(UUID id, UUID battleMapPartyScenarioId, CoordinatesInfoProvider coordinates, int counter);
 }

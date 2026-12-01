@@ -54,6 +54,31 @@ classes:
             - name: import
               value: java.util.UUID
   - name: BattleMapPartyScenario
+    properties:
+      - name: persistence-method
+        value: Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario)
+      - name: persistence-override
+        value: true
+      - name: repository-method
+        value: Optional<TokenMapDataDbo> findByBattleMapPartyScenario(BattleMapDbo battleMap, PartyDbo party, ScenarioDbo scenario)
+      - name: repository-import
+        value: de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.persistence.jpa.dbo.PartyDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.persistence.jpa.dbo.ScenarioDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapDataDbo
+      - name: repository-import
+        value: java.util.Optional
+      - name: service-method
+        value: Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario)
+      - name: service-override
+        value: true
+      - name: import
+        value: de.ollie.carp.vtt.core.service.model.TokenMapData 
+      - name: import
+        value: java.util.Optional
     attributes:
       - name: battleMap
         reference: true

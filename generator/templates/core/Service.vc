@@ -12,6 +12,9 @@ import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
 
 #foreach($Import in $Imports)
 import ${Import};

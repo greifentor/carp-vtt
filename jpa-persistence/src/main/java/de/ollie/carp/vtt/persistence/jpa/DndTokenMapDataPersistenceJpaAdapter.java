@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class DndTokenMapDataPersistenceJpaAdapter implements DndTokenMapDataPersistencePort {
+class DndTokenMapDataPersistenceJpaAdapter implements DndTokenMapDataPersistencePort {
 
 	private final DndTokenMapDataDboMapper mapper;
 	private final DndTokenMapDataDboRepository repository;

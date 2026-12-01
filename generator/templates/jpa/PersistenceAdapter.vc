@@ -18,11 +18,17 @@ import ${Properties.get("jpa-mapper-package")}.${ClassName}DboMapper;
 import ${Properties.get("jpa-mapper-package")}.${Attribute.getTypeName()}DboMapper;
 #end
 import ${Properties.get("jpa-repository-package")}.${ClassName}DboRepository;
+#if ($Class.hasPropertyWithName("persistence-override"))
+import jakarta.inject.Inject;
+#else
 import jakarta.inject.Named;
+#end
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
+#if (!$Class.hasPropertyWithName("persistence-override"))
 import lombok.RequiredArgsConstructor;
+#end
 
 #foreach($Import in $Imports)
 import ${Import};
@@ -37,12 +43,16 @@ import ${Import};
  * Remove this comment to suspend class from generation process.
  */
 @Generated
+#if(!$Class.hasPropertyWithName("persistence-override"))
 @Named
 @RequiredArgsConstructor
-public class ${ClassName}PersistenceJpaAdapter implements ${ClassName}PersistencePort {
+#end
+#if ($Class.hasPropertyWithName("persistence-override"))abstract#end class #if($Class.hasPropertyWithName("persistence-override"))Generated#end${ClassName}PersistenceJpaAdapter implements ${ClassName}PersistencePort {
 
-	private final ${ClassName}DboMapper mapper;
-	private final ${ClassName}DboRepository repository;
+	#if ($Class.hasPropertyWithName("persistence-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("persistence-override"))protected#else private final#end ${ClassName}DboMapper mapper;
+	#if ($Class.hasPropertyWithName("persistence-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("persistence-override"))protected#else private final#end ${ClassName}DboRepository repository;
 #foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
 
 	private final ${Attribute.getTypeName()}DboMapper ${Attribute.getName()}DboMapper;
