@@ -6,12 +6,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.ollie.carp.vtt.core.service.model.BattleMap;
-import de.ollie.carp.vtt.core.service.model.Coordinates;
-import de.ollie.carp.vtt.core.service.model.Party;
-import de.ollie.carp.vtt.core.service.model.Scenario;
+import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionUpdateEvent;
 import de.ollie.carp.vtt.core.service.port.persistence.TokenUpdatePersistencePort;
+import java.math.BigDecimal;
 import java.util.UUID;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -24,9 +23,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class TokenPositionServiceImplTest {
 
 	private static final UUID ID = UUID.randomUUID();
-	private static final UUID MAP_ID = UUID.randomUUID();
-	private static final UUID PARTY_ID = UUID.randomUUID();
-	private static final UUID SCENARIO_ID = UUID.randomUUID();
+	private static final UUID BATTLE_MAP_ID = UUID.randomUUID();
+	private static final UUID BATTLE_MAP_PARTY_SCENARIO_ID = UUID.randomUUID();
+	private static final BigDecimal FIELD_X = new BigDecimal(4711);
+	private static final BigDecimal FIELD_Y = new BigDecimal(815);
 	private static final UUID TOKEN_ID = UUID.randomUUID();
 
 	@Mock
@@ -39,16 +39,10 @@ class TokenPositionServiceImplTest {
 	class updateTokenPosition_TokenPositionUpdateEvent {
 
 		@Mock
-		private Coordinates coordinates;
-
-		@Mock
 		private BattleMap battleMap;
 
 		@Mock
-		private Party party;
-
-		@Mock
-		private Scenario scenario;
+		private BattleMapPartyScenario battleMapPartyScenario;
 
 		@Mock
 		private Token token;
@@ -61,17 +55,13 @@ class TokenPositionServiceImplTest {
 		@Test
 		void callsThePersistencePortMethodCorrectly() {
 			// Prepare
-			when(battleMap.getId()).thenReturn(MAP_ID);
-			when(party.getId()).thenReturn(PARTY_ID);
-			when(scenario.getId()).thenReturn(SCENARIO_ID);
-			when(token.getId()).thenReturn(TOKEN_ID);
+			when(battleMapPartyScenario.getId()).thenReturn(BATTLE_MAP_PARTY_SCENARIO_ID);
 			// Run
 			unitUnderTest.updateTokenPosition(
-				new TokenPositionUpdateEvent(ID, token, battleMap, 1, coordinates, party, scenario, true)
+				new TokenPositionUpdateEvent(ID, token, battleMapPartyScenario, 1, FIELD_X, FIELD_Y, true)
 			);
 			// Check
-			verify(tokenUpdatePort, times(1))
-				.updateTokenPosition(ID, TOKEN_ID, MAP_ID, PARTY_ID, SCENARIO_ID, coordinates, 1);
+			verify(tokenUpdatePort, times(1)).updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, 1);
 		}
 	}
 }

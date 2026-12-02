@@ -8,23 +8,23 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.ollie.carp.vtt.core.service.UuidService;
-import de.ollie.carp.vtt.core.service.model.Coordinates;
-import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.TokenMapData;
-import de.ollie.carp.vtt.core.service.model.TokenMapDataImpl;
 import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapDbo;
+import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapPartyScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.PartyDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.ScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.TokenDbo;
-import de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapPartyScenarioDbo;
+import de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapDataDbo;
 import de.ollie.carp.vtt.persistence.jpa.mapper.TokenDboMapper;
+import de.ollie.carp.vtt.persistence.jpa.mapper.TokenMapDataDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapDboRepository;
+import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapPartyScenarioDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.PartyDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.ScenarioDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenDboRepository;
+import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapDataDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapPartyScenarioDboRepository;
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Nested;
@@ -41,16 +41,20 @@ class TokenUpdatePersistenceJpaAdapterTest {
 	private static final BigDecimal FIELD_X = new BigDecimal(1701);
 	private static final BigDecimal FIELD_Y = new BigDecimal(4711);
 	private static final UUID ID = UUID.randomUUID();
-	private static final UUID MAP_ID = UUID.randomUUID();
+	private static final UUID BATTLE_MAP_ID = UUID.randomUUID();
+	private static final UUID BATTLE_MAP_PARTY_SCENARIO_ID = UUID.randomUUID();
 	private static final UUID PARTY_ID = UUID.randomUUID();
 	private static final UUID SCENARIO_ID = UUID.randomUUID();
 	private static final UUID TOKEN_ID = UUID.randomUUID();
 
 	@Mock
-	private Coordinates coordinates;
+	private BattleMapDbo battleMapDbo;
 
 	@Mock
-	private BattleMapDbo battleMapDbo;
+	private BattleMapPartyScenarioDbo battleMapPartyScenarioDbo;
+
+	@Mock
+	private BattleMapPartyScenarioDboRepository battleMapPartyScenarioDboRepository;
 
 	@Mock
 	private PartyDbo partyDbo;
@@ -60,6 +64,9 @@ class TokenUpdatePersistenceJpaAdapterTest {
 
 	@Mock
 	private TokenDbo tokenDbo;
+
+	@Mock
+	private TokenMapDataDbo tokenMapDataDbo;
 
 	@Mock
 	private BattleMapDboRepository battleMapDboRepository;
@@ -72,6 +79,12 @@ class TokenUpdatePersistenceJpaAdapterTest {
 
 	@Mock
 	private TokenMapPartyScenarioDboRepository tokenMapPartyScenarioDboRepository;
+
+	@Mock
+	private TokenMapDataDboMapper tokenMapDataDboMapper;
+
+	@Mock
+	private TokenMapDataDboRepository tokenMapDataDboRepository;
 
 	@Mock
 	private TokenDboMapper tokenDboMapper;
@@ -100,7 +113,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_PartyId() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.findAllByMapPartyScenario(MAP_ID, null, SCENARIO_ID)
+				() -> unitUnderTest.findAllByMapPartyScenario(BATTLE_MAP_ID, null, SCENARIO_ID)
 			);
 		}
 
@@ -108,40 +121,24 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_ScenarioId() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.findAllByMapPartyScenario(MAP_ID, PARTY_ID, null)
+				() -> unitUnderTest.findAllByMapPartyScenario(BATTLE_MAP_ID, PARTY_ID, null)
 			);
 		}
 
 		@Test
 		void returnsACorrectListOfModels() {
 			// Prepare
-			Token token = mock(Token.class);
-			TokenMapPartyScenarioDbo dbo = new TokenMapPartyScenarioDbo()
-				.setFieldX(FIELD_X)
-				.setFieldY(FIELD_Y)
-				.setId(ID)
-				.setBattleMap(battleMapDbo)
-				.setParty(partyDbo)
-				.setScenario(scenarioDbo)
-				.setToken(tokenDbo);
-			TokenMapData data = new TokenMapDataImpl();
-			data.setFieldX(FIELD_X);
-			data.setFieldY(FIELD_Y);
-			data.setId(ID);
-			data.setToken(token);
-			List<TokenMapData> expected = List.of(data);
-			when(battleMapDboRepository.findById(MAP_ID)).thenReturn(Optional.of(battleMapDbo));
+			TokenMapData expected = mock(TokenMapData.class);
+			when(battleMapDboRepository.findById(BATTLE_MAP_ID)).thenReturn(Optional.of(battleMapDbo));
 			when(partyDboRepository.findById(PARTY_ID)).thenReturn(Optional.of(partyDbo));
 			when(scenarioDboRepository.findById(SCENARIO_ID)).thenReturn(Optional.of(scenarioDbo));
-			when(tokenDboMapper.toModel(tokenDbo)).thenReturn(token);
-			when(
-				tokenMapPartyScenarioDboRepository.findAllByAndBattleMapAndPartyAndScenario(battleMapDbo, partyDbo, scenarioDbo)
-			)
-				.thenReturn(List.of(dbo));
+			when(tokenMapDataDboMapper.toModel(tokenMapDataDbo)).thenReturn(expected);
+			when(battleMapPartyScenarioDboRepository.findByBattleMapPartyScenario(battleMapDbo, partyDbo, scenarioDbo))
+				.thenReturn(Optional.of(tokenMapDataDbo));
 			// Run
-			List<TokenMapData> returned = unitUnderTest.findAllByMapPartyScenario(MAP_ID, PARTY_ID, SCENARIO_ID);
+			Optional<TokenMapData> returned = unitUnderTest.findAllByMapPartyScenario(BATTLE_MAP_ID, PARTY_ID, SCENARIO_ID);
 			// Check
-			assertEquals(expected, returned);
+			assertEquals(Optional.of(expected), returned);
 		}
 	}
 
@@ -149,10 +146,18 @@ class TokenUpdatePersistenceJpaAdapterTest {
 	class updateTokenPosition_UUID_UUID_UUID_UUID_Coordinates {
 
 		@Test
-		void throwsAnException_passingANullValueAs_Coordinates() {
+		void throwsAnException_passingANullValueAs_FieldX() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, TOKEN_ID, MAP_ID, PARTY_ID, SCENARIO_ID, null, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, null, FIELD_Y, COUNTER)
+			);
+		}
+
+		@Test
+		void throwsAnException_passingANullValueAs_FieldY() {
+			assertThrows(
+				IllegalArgumentException.class,
+				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, null, COUNTER)
 			);
 		}
 
@@ -160,7 +165,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_Id() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(null, TOKEN_ID, MAP_ID, PARTY_ID, SCENARIO_ID, coordinates, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(null, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER)
 			);
 		}
 
@@ -168,87 +173,44 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_MapId() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, TOKEN_ID, null, PARTY_ID, SCENARIO_ID, coordinates, COUNTER)
-			);
-		}
-
-		@Test
-		void throwsAnException_passingANullValueAs_PartyId() {
-			assertThrows(
-				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, TOKEN_ID, MAP_ID, null, SCENARIO_ID, coordinates, COUNTER)
-			);
-		}
-
-		@Test
-		void throwsAnException_passingANullValueAs_ScenarioId() {
-			assertThrows(
-				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, TOKEN_ID, MAP_ID, PARTY_ID, null, coordinates, COUNTER)
-			);
-		}
-
-		@Test
-		void throwsAnException_passingANullValueAs_TokenId() {
-			assertThrows(
-				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, null, MAP_ID, PARTY_ID, SCENARIO_ID, coordinates, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(ID, null, FIELD_X, FIELD_Y, COUNTER)
 			);
 		}
 
 		@Test
 		void callsTheRepositoryMethodCorrectly_forAnUpdate() {
 			// Prepare
-			TokenMapPartyScenarioDbo dbo = new TokenMapPartyScenarioDbo()
+			TokenMapDataDbo dbo = new TokenMapDataDbo()
+				.setBattleMapPartyScenario(battleMapPartyScenarioDbo)
 				.setFieldX(FIELD_X.add(new BigDecimal(1)))
 				.setFieldY(FIELD_Y.add(new BigDecimal(1)))
-				.setId(ID)
-				.setBattleMap(battleMapDbo)
-				.setParty(partyDbo)
-				.setScenario(scenarioDbo)
-				.setToken(tokenDbo);
-			when(tokenMapPartyScenarioDboRepository.findById(ID)).thenReturn(Optional.of(dbo));
-			when(coordinates.getFieldX()).thenReturn(FIELD_X);
-			when(coordinates.getFieldY()).thenReturn(FIELD_Y);
-			when(battleMapDboRepository.findById(MAP_ID)).thenReturn(Optional.of(battleMapDbo));
-			when(partyDboRepository.findById(PARTY_ID)).thenReturn(Optional.of(partyDbo));
-			when(scenarioDboRepository.findById(SCENARIO_ID)).thenReturn(Optional.of(scenarioDbo));
-			when(tokenDboRepository.findById(TOKEN_ID)).thenReturn(Optional.of(tokenDbo));
+				.setId(ID);
+			when(battleMapPartyScenarioDboRepository.findById(BATTLE_MAP_PARTY_SCENARIO_ID))
+				.thenReturn(Optional.of(battleMapPartyScenarioDbo));
+			when(tokenMapDataDboRepository.findById(ID)).thenReturn(Optional.of(dbo));
 			// Run
-			unitUnderTest.updateTokenPosition(ID, TOKEN_ID, MAP_ID, PARTY_ID, SCENARIO_ID, coordinates, COUNTER);
+			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER);
 			// Check
 			assertEquals(FIELD_X, dbo.getFieldX());
 			assertEquals(FIELD_Y, dbo.getFieldY());
-			verify(tokenMapPartyScenarioDboRepository, times(1)).save(dbo);
+			verify(tokenMapDataDboRepository, times(1)).save(dbo);
 		}
 
 		@Test
 		void callsTheRepositoryMethodCorrectly_forACreate() {
 			// Prepare
-			BattleMapDbo battleMapDbo = mock(BattleMapDbo.class);
-			PartyDbo partyDbo = mock(PartyDbo.class);
-			ScenarioDbo scenarioDbo = mock(ScenarioDbo.class);
-			TokenDbo tokenDbo = mock(TokenDbo.class);
-			TokenMapPartyScenarioDbo dbo = new TokenMapPartyScenarioDbo()
-				.setCounter(COUNTER)
-				.setFieldX(FIELD_X)
-				.setFieldY(FIELD_Y)
-				.setId(ID)
-				.setBattleMap(battleMapDbo)
-				.setParty(partyDbo)
-				.setScenario(scenarioDbo)
-				.setToken(tokenDbo);
-			when(tokenMapPartyScenarioDboRepository.findById(ID)).thenReturn(Optional.empty());
-			when(coordinates.getFieldX()).thenReturn(FIELD_X);
-			when(coordinates.getFieldY()).thenReturn(FIELD_Y);
-			when(battleMapDboRepository.findById(MAP_ID)).thenReturn(Optional.of(battleMapDbo));
-			when(partyDboRepository.findById(PARTY_ID)).thenReturn(Optional.of(partyDbo));
-			when(scenarioDboRepository.findById(SCENARIO_ID)).thenReturn(Optional.of(scenarioDbo));
-			when(tokenDboRepository.findById(TOKEN_ID)).thenReturn(Optional.of(tokenDbo));
+			TokenMapDataDbo dbo = new TokenMapDataDbo()
+				.setBattleMapPartyScenario(battleMapPartyScenarioDbo)
+				.setFieldX(FIELD_X.add(new BigDecimal(1)))
+				.setFieldY(FIELD_Y.add(new BigDecimal(1)))
+				.setId(ID);
+			when(battleMapPartyScenarioDboRepository.findById(BATTLE_MAP_PARTY_SCENARIO_ID))
+				.thenReturn(Optional.of(battleMapPartyScenarioDbo));
+			when(tokenMapDataDboRepository.findById(ID)).thenReturn(Optional.of(dbo));
 			// Run
-			unitUnderTest.updateTokenPosition(ID, TOKEN_ID, MAP_ID, PARTY_ID, SCENARIO_ID, coordinates, COUNTER);
+			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER);
 			// Check
-			verify(tokenMapPartyScenarioDboRepository, times(1)).save(dbo);
+			verify(tokenMapDataDboRepository, times(1)).save(dbo);
 		}
 	}
 }

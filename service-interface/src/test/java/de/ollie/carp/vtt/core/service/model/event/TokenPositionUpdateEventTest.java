@@ -5,10 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 import de.ollie.carp.vtt.core.service.model.BattleMap;
-import de.ollie.carp.vtt.core.service.model.Coordinates;
+import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.core.service.model.Token;
+import java.math.BigDecimal;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -21,13 +22,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class TokenPositionUpdateEventTest {
 
 	private static final int COUNTER = 4711;
+	private static final BigDecimal FIELD_X = new BigDecimal(4711);
+	private static final BigDecimal FIELD_Y = new BigDecimal(815);
 	private static final UUID ID = UUID.randomUUID();
 
 	@Mock
-	private Coordinates coordinates;
+	private BattleMap battleMap;
 
 	@Mock
-	private BattleMap battleMap;
+	private BattleMapPartyScenario battleMapPartyScenario;
 
 	@Mock
 	private Party party;
@@ -42,17 +45,25 @@ class TokenPositionUpdateEventTest {
 
 	@BeforeEach
 	private void beforeEach() {
-		unitUnderTest = new TokenPositionUpdateEvent(ID, token, battleMap, COUNTER, coordinates, party, scenario, true);
+		unitUnderTest = new TokenPositionUpdateEvent(ID, token, battleMapPartyScenario, COUNTER, FIELD_X, FIELD_Y, true);
 	}
 
 	@Nested
 	class constructor_AllArguments {
 
 		@Test
-		void throwsAnException_passingANullValueAs_Coordinates() {
+		void throwsAnException_passingANullValueAs_FieldX() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(ID, token, battleMap, COUNTER, null, party, scenario, true)
+				() -> new TokenPositionUpdateEvent(ID, token, battleMapPartyScenario, COUNTER, null, FIELD_Y, true)
+			);
+		}
+
+		@Test
+		void throwsAnException_passingANullValueAs_FieldY() {
+			assertThrows(
+				IllegalArgumentException.class,
+				() -> new TokenPositionUpdateEvent(ID, token, battleMapPartyScenario, COUNTER, FIELD_X, null, true)
 			);
 		}
 
@@ -60,7 +71,7 @@ class TokenPositionUpdateEventTest {
 		void throwsAnException_passingANullValueAs_Id() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(null, token, battleMap, COUNTER, coordinates, party, scenario, true)
+				() -> new TokenPositionUpdateEvent(null, token, battleMapPartyScenario, COUNTER, FIELD_X, FIELD_Y, true)
 			);
 		}
 
@@ -68,23 +79,7 @@ class TokenPositionUpdateEventTest {
 		void throwsAnException_passingANullValueAs_Map() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(ID, token, null, COUNTER, coordinates, party, scenario, true)
-			);
-		}
-
-		@Test
-		void throwsAnException_passingANullValueAs_Party() {
-			assertThrows(
-				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(ID, token, battleMap, COUNTER, coordinates, null, scenario, true)
-			);
-		}
-
-		@Test
-		void throwsAnException_passingANullValueAs_Scenario() {
-			assertThrows(
-				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(ID, token, battleMap, COUNTER, coordinates, party, null, true)
+				() -> new TokenPositionUpdateEvent(ID, token, null, COUNTER, FIELD_X, FIELD_Y, true)
 			);
 		}
 
@@ -92,7 +87,7 @@ class TokenPositionUpdateEventTest {
 		void throwsAnException_passingANullValueAs_Token() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> new TokenPositionUpdateEvent(ID, null, battleMap, COUNTER, coordinates, party, scenario, true)
+				() -> new TokenPositionUpdateEvent(ID, null, battleMapPartyScenario, COUNTER, FIELD_X, FIELD_Y, true)
 			);
 		}
 	}
@@ -102,13 +97,14 @@ class TokenPositionUpdateEventTest {
 
 		@Test
 		void getId_returnsTheIdOfTheRecord() {
-			assertEquals(ID, unitUnderTest.getId());
+			assertEquals(ID, unitUnderTest.getEventId());
 		}
 
 		@Test
 		void getMapId_returnsTheIdOfTheMap() {
 			// Prepare
 			when(battleMap.getId()).thenReturn(ID);
+			when(battleMapPartyScenario.getBattleMap()).thenReturn(battleMap);
 			// Run & Check
 			assertEquals(ID, unitUnderTest.getBattleMapId());
 		}
@@ -117,6 +113,7 @@ class TokenPositionUpdateEventTest {
 		void getPartyId_returnsTheIdOfTheParty() {
 			// Prepare
 			when(party.getId()).thenReturn(ID);
+			when(battleMapPartyScenario.getParty()).thenReturn(party);
 			// Run & Check
 			assertEquals(ID, unitUnderTest.getPartyId());
 		}
@@ -125,6 +122,7 @@ class TokenPositionUpdateEventTest {
 		void getScenarioId_returnsTheIdOfTheScenario() {
 			// Prepare
 			when(scenario.getId()).thenReturn(ID);
+			when(battleMapPartyScenario.getScenario()).thenReturn(scenario);
 			// Run & Check
 			assertEquals(ID, unitUnderTest.getScenarioId());
 		}

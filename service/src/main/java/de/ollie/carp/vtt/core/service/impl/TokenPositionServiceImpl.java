@@ -30,14 +30,12 @@ class TokenPositionServiceImpl implements TokenPositionService {
 	@Override
 	public void updateTokenPosition(TokenPositionUpdateEvent tokenPositionUpdateEvent) {
 		ensure(tokenPositionUpdateEvent != null, "token position update event cannot be null!");
-		tokenPositionUpdateEvent.setId(
+		tokenPositionUpdateEvent.setEventId(
 			tokenUpdatePort.updateTokenPosition(
-				tokenPositionUpdateEvent.getId(),
-				tokenPositionUpdateEvent.getTokenId(),
-				tokenPositionUpdateEvent.getBattleMapId(),
-				tokenPositionUpdateEvent.getPartyId(),
-				tokenPositionUpdateEvent.getScenarioId(),
-				tokenPositionUpdateEvent.getCoordinates(),
+				tokenPositionUpdateEvent.getEventId(),
+				tokenPositionUpdateEvent.getBattleMapPartyScenarioId(),
+				tokenPositionUpdateEvent.getFieldX(),
+				tokenPositionUpdateEvent.getFieldY(),
 				tokenPositionUpdateEvent.getCounter()
 			)
 		);
