@@ -120,9 +120,9 @@ generators:
   - type: CLASS
     package: de.ollie.carp.vtt.persistence.jpa.dbo
     suppress-when: classModel Load suppress-persistence HasProperty
-    resource-class-loader: org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
+    path: generator
     target-file-name: ${UnitName}Dbo
-    template: templates/persistence/jpa/Dbo.vc
+    template: templates/jpa/Dbo.vc
     properties:
       - name: target-path
         value: jpa-persistence/src/main/java

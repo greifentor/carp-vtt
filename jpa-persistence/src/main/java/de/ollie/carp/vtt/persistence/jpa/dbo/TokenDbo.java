@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import java.util.UUID;
 import lombok.Data;
 import lombok.Generated;
+import lombok.ToString.Exclude;
 import lombok.experimental.Accessors;
 
 /**
@@ -27,6 +28,7 @@ public class TokenDbo {
 	@Column(name = "ID", nullable = false)
 	private UUID id;
 
+	@Exclude
 	@Column(name = "IMAGE", nullable = true)
 	private byte[] image;
 

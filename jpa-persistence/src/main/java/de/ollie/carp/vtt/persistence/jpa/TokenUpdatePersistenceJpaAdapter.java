@@ -99,6 +99,7 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 					.setFieldY(fieldY)
 					.setBattleMapPartyScenario(battleMapPartyScenarioDbo);
 				System.out.println("new -  " + tmps.getId());
+				System.out.println(tmps);
 				tokenMapDataDboRepository.save(tmps);
 				return tmps.getId();
 			});

@@ -1,0 +1,80 @@
+package ${PackageName};
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+#if (${Class.hasAnEnumTypeAttribute()})
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+#end
+#if (${Class.hasAReferenceAttribute()})
+import jakarta.persistence.FetchType;
+#end
+#if (${Class.hasAnAttributeWithPropertyAndValue("key-generation", "sequence")})
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+#end
+#if (${Class.isPropertyWithNameInAttributesPresent("id")})
+import jakarta.persistence.Id;
+#end
+#if (${Class.hasAReferenceAttribute()})
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+#end
+#if (${Class.hasAnAttributeWithPropertyAndValue("key-generation", "sequence")})
+import jakarta.persistence.SequenceGenerator;
+#end
+import jakarta.persistence.Table;
+import lombok.Data;
+import lombok.Generated;
+import lombok.experimental.Accessors;
+#if (${Class.hasAnAttributeWithPropertyAndValue("suppress-to-string", "true")})
+import lombok.ToString.Exclude;
+#end
+
+#foreach($Import in $Imports)
+import ${Import};
+#end
+
+/**
+ * ${GeneratedCodeMarker}
+ *
+ * Remove this comment to suspend class from generation process.
+ */
+@Accessors(chain = true)
+@Data
+@Generated
+@Entity(name = "${ClassName}Dbo")
+@Table(name = "${Class.getNameSeparated("_").toUpperCase()}")
+public class ${ClassName}Dbo {
+
+#foreach($Attribute in $Attributes)
+
+	#if (${Attribute.hasPropertyWithValue("suppress-to-string", "true")})
+	@Exclude
+	#end
+	#if (${Attribute.hasProperty("alternative-db-field-name")})
+		#set($fieldName = ${Attribute.getPropertyValue("alternative-db-field-name").toUpperCase()})
+	#else
+		#set($fieldName = ${Attribute.getNameSeparated("_").toUpperCase()})
+	#end
+	#if (${Attribute.hasPropertyWithValue("id", "true")})
+	@Id
+	#end
+	#if (${Attribute.hasPropertyWithValue("key-generation", "sequence")})
+	@SequenceGenerator(allocationSize = 1, name = "${ClassName}Sequence", sequenceName = "${Class.getNameSeparated("_").toLowerCase()}_id_seq")
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "${ClassName}Sequence")
+	#end
+	#if (${Attribute.isReference()})
+	@JoinColumn(name = "$fieldName", referencedColumnName = "${Attribute.getTypeClassType().getAttributeNameByTypePropertyName("id").toUpperCase()}", nullable =#if (${Attribute.hasPropertyWithValue("nullable", "false")}) false#else true#end)
+	@ManyToOne(fetch = FetchType.EAGER)
+	private ${Attribute.getTypeName()}Dbo ${Attribute.getName()};
+	#else
+	#if (${Attribute.isTypeEnum()})
+	@Enumerated(EnumType.STRING)
+	#end
+	@Column(name = "$fieldName", nullable =#if (${Attribute.hasPropertyWithValue("nullable", "false")}) false#else true#end)
+	private ${Attribute.getTypeName()}#if (${Attribute.hasTypePropertyWithValue("project-type", "true")})Dbo#end ${Attribute.getName()};
+	#end
+#end
+
+}

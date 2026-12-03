@@ -191,6 +191,7 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 			coordinates.getFieldY(),
 			selected
 		);
+		System.out.println("\n\n" + event);
 		tokenPositionService.updateTokenPosition(event);
 		tokenPositionWebPort.pushTokenPositionUpdate(event);
 		tokenMap.putCoordinates(
