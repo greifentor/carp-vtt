@@ -33,7 +33,7 @@ public interface TokenMapDataService {
 
 	TokenMapData updateTokenMapData(TokenMapData toSave);
 
-	Optional<TokenMapData> findByTokenAndBattleMapPartyScenario(UUID token, UUID battleMapPartyScenario);
+	Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario);
 
 	List<TokenMapData> findAllByBattleMapPartyScenario(BattleMapPartyScenario battleMapPartyScenario);
 }

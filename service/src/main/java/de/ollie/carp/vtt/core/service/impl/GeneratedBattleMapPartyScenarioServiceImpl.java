@@ -26,8 +26,13 @@ abstract class GeneratedBattleMapPartyScenarioServiceImpl implements BattleMapPa
 	protected BattleMapPartyScenarioPersistencePort battleMapPartyScenarioPersistencePort;
 
 	@Override
-	public BattleMapPartyScenario createBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario) {
-		return battleMapPartyScenarioPersistencePort.create(battleMap, party, scenario);
+	public BattleMapPartyScenario createBattleMapPartyScenario(
+		BattleMap battleMap,
+		Party party,
+		Scenario scenario,
+		UUID owner
+	) {
+		return battleMapPartyScenarioPersistencePort.create(battleMap, party, scenario, owner);
 	}
 
 	@Override

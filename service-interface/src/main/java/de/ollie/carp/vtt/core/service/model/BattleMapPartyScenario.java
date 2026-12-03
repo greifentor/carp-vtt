@@ -14,9 +14,11 @@ public interface BattleMapPartyScenario {
 	Party getParty();
 	Scenario getScenario();
 	UUID getId();
+	UUID getOwner();
 
 	void setBattleMap(BattleMap battleMap);
 	void setParty(Party party);
 	void setScenario(Scenario scenario);
 	void setId(UUID id);
+	void setOwner(UUID owner);
 }

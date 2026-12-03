@@ -28,7 +28,7 @@ abstract class GeneratedBattleMapPartyScenarioPersistenceJpaAdapter implements B
 	protected BattleMapPartyScenarioDboRepository repository;
 
 	@Override
-	public BattleMapPartyScenario create(BattleMap battleMap, Party party, Scenario scenario) {
+	public BattleMapPartyScenario create(BattleMap battleMap, Party party, Scenario scenario, UUID owner) {
 		// TODO Auto-generated method stub
 		return null;
 	}

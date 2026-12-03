@@ -36,7 +36,7 @@ import javax.swing.border.EmptyBorder;
 public class BattleMapPartyScenarioSelectionDialog extends JDialog implements ActionListener {
 
 	public interface Observer {
-		void battleMapSelected(BattleMapPartyScenario selected);
+		void battleMapSelected(BattleMapPartyScenario selected, boolean newObject);
 	}
 
 	private final BattleMapService battleMapService;
@@ -187,10 +187,12 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 	}
 
 	private void select() {
+		boolean newObject = false;
 		BattleMapPartyScenario selected;
 		if (tableBattleMapPartyScenario.getSelectedRow() >= 0) {
 			selected = tableBattleMapPartyScenario.getSelectedItem();
 		} else {
+			newObject = true;
 			BattleMap battleMap = (BattleMap) comboBoxBattleMaps.getSelectedItem();
 			Party party = (Party) comboBoxParties.getSelectedItem();
 			Scenario scenario = (Scenario) comboBoxScenarios.getSelectedItem();
@@ -204,7 +206,7 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 			selected.setScenario(scenario);
 		}
 		if (observer != null) {
-			observer.battleMapSelected(selected);
+			observer.battleMapSelected(selected, newObject);
 		}
 		setVisible(false);
 		dispose();

@@ -56,11 +56,11 @@ classes:
   - name: BattleMapPartyScenario
     properties:
       - name: persistence-method
-        value: Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario)
+        value: Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario)
       - name: persistence-override
         value: true
       - name: repository-method
-        value: Optional<TokenMapDataDbo> findByBattleMapPartyScenario(BattleMapDbo battleMap, PartyDbo party, ScenarioDbo scenario)
+        value: Optional<TokenMapDataDbo> findByBattleMapAndPartyAndScenario(BattleMapDbo battleMap, PartyDbo party, ScenarioDbo scenario)
       - name: repository-import
         value: de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapDbo
       - name: repository-import
@@ -72,7 +72,7 @@ classes:
       - name: repository-import
         value: java.util.Optional
       - name: service-method
-        value: Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario)
+        value: Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario)
       - name: service-override
         value: true
       - name: import
@@ -116,6 +116,15 @@ classes:
             value: false
           - name: id
             value: true
+        type:
+          name: UUID
+          properties:
+            - name: import
+              value: java.util.UUID
+      - name: owner
+        properties:
+          - name: nullable
+            value: false
         type:
           name: UUID
           properties:
@@ -374,7 +383,7 @@ classes:
   - name: TokenMapData
     properties:
       - name: service-method
-        value: Optional<TokenMapData> findByTokenAndBattleMapPartyScenario(UUID token, UUID battleMapPartyScenario)
+        value: Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario)
       - name: service-override
         value: true
     attributes:

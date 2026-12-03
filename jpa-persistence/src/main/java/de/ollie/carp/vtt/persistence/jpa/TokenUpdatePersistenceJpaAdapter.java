@@ -57,7 +57,7 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 		ScenarioDbo scenarioDbo = scenarioDboRepository
 			.findById(scenarioId)
 			.orElseThrow(() -> new NoSuchElementException("Scenario with id not found: " + scenarioId));
-		Optional<TokenMapDataDbo> dbos = battleMapPartyScenarioDboRepository.findByBattleMapPartyScenario(
+		Optional<TokenMapDataDbo> dbos = battleMapPartyScenarioDboRepository.findByBattleMapAndPartyAndScenario(
 			battleMapDbo,
 			partyDbo,
 			scenarioDbo
@@ -79,7 +79,9 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 		ensure(tokenMapDataId != null, "token map data  id can not be null!");
 		BattleMapPartyScenarioDbo battleMapPartyScenarioDbo = battleMapPartyScenarioDboRepository
 			.findById(battleMapPartyScenarioId)
-			.orElseThrow(() -> new NoSuchElementException("Battle Map with id not found: " + battleMapPartyScenarioId));
+			.orElseThrow(() ->
+				new NoSuchElementException("Battle Map party scenario with id not found: " + battleMapPartyScenarioId)
+			);
 		System.out.println("tokenMapDataId -   " + tokenMapDataId);
 		return tokenMapDataDboRepository
 			.findById(tokenMapDataId)

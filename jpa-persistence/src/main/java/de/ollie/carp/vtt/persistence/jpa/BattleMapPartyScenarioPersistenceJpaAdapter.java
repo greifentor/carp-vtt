@@ -11,7 +11,11 @@ import java.util.Optional;
 class BattleMapPartyScenarioPersistenceJpaAdapter extends GeneratedBattleMapPartyScenarioPersistenceJpaAdapter {
 
 	@Override
-	public Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario) {
+	public Optional<TokenMapData> findByBattleMapAndPartyAndScenario(
+		BattleMap battleMap,
+		Party party,
+		Scenario scenario
+	) {
 		return null;
 	}
 }

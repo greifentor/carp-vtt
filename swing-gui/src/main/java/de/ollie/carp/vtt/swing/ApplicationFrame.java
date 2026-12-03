@@ -183,7 +183,11 @@ public class ApplicationFrame
 				partyService,
 				scenarioService,
 				uuidService,
-				selected ->
+				(selected, newObject) -> {
+					if (newObject) {
+						selected.setOwner(userConfiguration.getUserId());
+						battleMapPartyScenarioService.updateBattleMapPartyScenario(selected);
+					}
 					new BattleMapJInternalFrame(
 						desktopPane,
 						selected,
@@ -201,7 +205,8 @@ public class ApplicationFrame
 						uuidService
 					)
 						.prepare()
-						.setVisible(true)
+						.setVisible(true);
+				}
 			);
 		} else if (selectedMenuItem == MenuItemIdentifier.SYNC_BATTLE_MAPS) {
 			battleMapWebPort.synchronizeBattleMaps(

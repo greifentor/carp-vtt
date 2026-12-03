@@ -133,7 +133,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 			when(partyDboRepository.findById(PARTY_ID)).thenReturn(Optional.of(partyDbo));
 			when(scenarioDboRepository.findById(SCENARIO_ID)).thenReturn(Optional.of(scenarioDbo));
 			when(tokenMapDataDboMapper.toModel(tokenMapDataDbo)).thenReturn(expected);
-			when(battleMapPartyScenarioDboRepository.findByBattleMapPartyScenario(battleMapDbo, partyDbo, scenarioDbo))
+			when(battleMapPartyScenarioDboRepository.findByBattleMapAndPartyAndScenario(battleMapDbo, partyDbo, scenarioDbo))
 				.thenReturn(Optional.of(tokenMapDataDbo));
 			// Run
 			Optional<TokenMapData> returned = unitUnderTest.findAllByMapPartyScenario(BATTLE_MAP_ID, PARTY_ID, SCENARIO_ID);

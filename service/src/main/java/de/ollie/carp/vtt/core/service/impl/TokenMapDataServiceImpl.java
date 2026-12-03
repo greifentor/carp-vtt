@@ -9,7 +9,7 @@ import java.util.UUID;
 class TokenMapDataServiceImpl extends GeneratedTokenMapDataServiceImpl {
 
 	@Override
-	public Optional<TokenMapData> findByTokenAndBattleMapPartyScenario(UUID token, UUID battleMapPartyScenario) {
+	public Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario) {
 		return null;
 	}
 }

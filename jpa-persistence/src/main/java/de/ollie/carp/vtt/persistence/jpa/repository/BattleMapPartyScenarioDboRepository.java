@@ -22,5 +22,9 @@ public interface BattleMapPartyScenarioDboRepository extends JpaRepository<Battl
 	@Query("SELECT dbo FROM BattleMapPartyScenarioDbo dbo")
 	List<BattleMapPartyScenarioDbo> findAllOrdered();
 
-	Optional<TokenMapDataDbo> findByBattleMapPartyScenario(BattleMapDbo battleMap, PartyDbo party, ScenarioDbo scenario);
+	Optional<TokenMapDataDbo> findByBattleMapAndPartyAndScenario(
+		BattleMapDbo battleMap,
+		PartyDbo party,
+		ScenarioDbo scenario
+	);
 }

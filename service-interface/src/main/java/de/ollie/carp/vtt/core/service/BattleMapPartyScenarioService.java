@@ -18,7 +18,7 @@ import lombok.Generated;
  */
 @Generated
 public interface BattleMapPartyScenarioService {
-	BattleMapPartyScenario createBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario);
+	BattleMapPartyScenario createBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario, UUID owner);
 
 	void deleteBattleMapPartyScenario(UUID id);
 
@@ -28,5 +28,5 @@ public interface BattleMapPartyScenarioService {
 
 	BattleMapPartyScenario updateBattleMapPartyScenario(BattleMapPartyScenario toSave);
 
-	Optional<TokenMapData> findByBattleMapPartyScenario(BattleMap battleMap, Party party, Scenario scenario);
+	Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario);
 }

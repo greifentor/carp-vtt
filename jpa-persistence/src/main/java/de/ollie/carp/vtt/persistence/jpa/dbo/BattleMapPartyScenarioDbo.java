@@ -39,4 +39,7 @@ public class BattleMapPartyScenarioDbo {
 	@Id
 	@Column(name = "ID", nullable = false)
 	private UUID id;
+
+	@Column(name = "OWNER", nullable = false)
+	private UUID owner;
 }

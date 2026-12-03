@@ -17,4 +17,5 @@ public class BattleMapPartyScenarioImpl implements BattleMapPartyScenario {
 	private Party party;
 	private Scenario scenario;
 	private UUID id;
+	private UUID owner;
 }
