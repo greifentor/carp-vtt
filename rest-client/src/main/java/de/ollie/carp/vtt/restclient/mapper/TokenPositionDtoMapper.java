@@ -10,11 +10,11 @@ public class TokenPositionDtoMapper {
 
 	public TokenPositionDto map(TokenPositionUpdateEvent tokenPositionUpdateEvent) {
 		TokenPositionDto dto = new TokenPositionDto();
-		dto.setId(tokenPositionUpdateEvent.getId());
+		dto.setId(tokenPositionUpdateEvent.getEventId());
 		dto.setBattleMapId(tokenPositionUpdateEvent.getBattleMapId());
 		dto.setCounter(tokenPositionUpdateEvent.getCounter());
-		dto.setCoordinateX(tokenPositionUpdateEvent.getCoordinates().getFieldX().intValue());
-		dto.setCoordinateY(tokenPositionUpdateEvent.getCoordinates().getFieldY().intValue());
+		dto.setCoordinateX(tokenPositionUpdateEvent.getFieldX().intValue());
+		dto.setCoordinateY(tokenPositionUpdateEvent.getFieldY().intValue());
 		dto.setPartyId(tokenPositionUpdateEvent.getPartyId());
 		dto.setScenarioId(tokenPositionUpdateEvent.getScenarioId());
 		dto.setSelected(tokenPositionUpdateEvent.isSelected());

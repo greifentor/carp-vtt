@@ -4,26 +4,21 @@ import static de.ollie.baselib.util.Check.ensure;
 
 import de.ollie.carp.vtt.core.service.UuidService;
 import de.ollie.carp.vtt.core.service.model.TokenMapData;
-import de.ollie.carp.vtt.core.service.model.TokenMapPartyScenario;
 import de.ollie.carp.vtt.core.service.port.persistence.TokenUpdatePersistencePort;
 import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.BattleMapPartyScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.PartyDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.ScenarioDbo;
 import de.ollie.carp.vtt.persistence.jpa.dbo.TokenMapDataDbo;
-import de.ollie.carp.vtt.persistence.jpa.mapper.TokenDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.mapper.TokenMapDataDboMapper;
-import de.ollie.carp.vtt.persistence.jpa.mapper.TokenMapPartyScenarioDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.BattleMapPartyScenarioDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.PartyDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.ScenarioDboRepository;
-import de.ollie.carp.vtt.persistence.jpa.repository.TokenDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapDataDboRepository;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenMapPartyScenarioDboRepository;
 import jakarta.inject.Named;
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.UUID;
@@ -37,23 +32,15 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 	private final BattleMapPartyScenarioDboRepository battleMapPartyScenarioDboRepository;
 	private final PartyDboRepository partyDboRepository;
 	private final ScenarioDboRepository scenarioDboRepository;
-	private final TokenDboRepository tokenDboRepository;
-	private final TokenDboMapper tokenDboMapper;
 	private final TokenMapDataDboMapper tokenMapDataDboMapper;
 	private final TokenMapDataDboRepository tokenMapDataDboRepository;
 	private final TokenMapPartyScenarioDboRepository tokenMapPartyScenarioDboRepository;
-	private final TokenMapPartyScenarioDboMapper tokenMapPartyScenarioDboMapper;
 
 	private final UuidService uuidService;
 
 	@Override
 	public void deleteTokenPosition(UUID id) {
 		tokenMapPartyScenarioDboRepository.deleteById(id);
-	}
-
-	@Override
-	public List<TokenMapPartyScenario> findAll() {
-		return tokenMapPartyScenarioDboMapper.toModels(tokenMapPartyScenarioDboRepository.findAll());
 	}
 
 	@Override

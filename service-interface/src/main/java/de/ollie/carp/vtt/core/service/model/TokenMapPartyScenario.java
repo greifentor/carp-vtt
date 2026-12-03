@@ -10,11 +10,9 @@ import lombok.experimental.Accessors;
 public class TokenMapPartyScenario {
 
 	private UUID id;
-	private BattleMap battleMap;
+	private BattleMapPartyScenario battleMapPartyScenario;
 	private int counter;
-	private Token token;
-	private Party party;
-	private Scenario scenario;
+	private TokenInfoProvider token;
 	private BigDecimal fieldX;
 	private BigDecimal fieldY;
 }

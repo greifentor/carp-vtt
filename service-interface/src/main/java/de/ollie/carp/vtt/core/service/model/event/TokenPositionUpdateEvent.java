@@ -3,7 +3,7 @@ package de.ollie.carp.vtt.core.service.model.event;
 import static de.ollie.baselib.util.Check.ensure;
 
 import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
-import de.ollie.carp.vtt.core.service.model.Token;
+import de.ollie.carp.vtt.core.service.model.TokenInfoProvider;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.EqualsAndHashCode;
@@ -24,11 +24,11 @@ public class TokenPositionUpdateEvent {
 	private BigDecimal fieldX;
 	private BigDecimal fieldY;
 	private boolean selected;
-	private Token token;
+	private TokenInfoProvider token;
 
 	public TokenPositionUpdateEvent(
 		UUID eventId,
-		Token token,
+		TokenInfoProvider token,
 		BattleMapPartyScenario battleMapPartyScenario,
 		int counter,
 		BigDecimal fieldX,

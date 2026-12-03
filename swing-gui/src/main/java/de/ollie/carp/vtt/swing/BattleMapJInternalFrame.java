@@ -184,12 +184,11 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 	private void updatePosition(MapToken mapToken, CoordinatesInfoProvider coordinates, boolean selected) {
 		TokenPositionUpdateEvent event = new TokenPositionUpdateEvent(
 			mapToken.getId().getUuid(),
-			(Token) battleMapPanel.getSelectedToken().getToken(),
-			battleMapPartyScenario.getBattleMap(),
+			mapToken.getToken(),
+			battleMapPartyScenario,
 			mapToken.getCounter(),
-			coordinates,
-			battleMapPartyScenario.getParty(),
-			battleMapPartyScenario.getScenario(),
+			coordinates.getFieldX(),
+			coordinates.getFieldY(),
 			selected
 		);
 		tokenPositionService.updateTokenPosition(event);
