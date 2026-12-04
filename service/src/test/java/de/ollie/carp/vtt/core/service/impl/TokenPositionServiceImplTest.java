@@ -23,7 +23,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class TokenPositionServiceImplTest {
 
 	private static final UUID ID = UUID.randomUUID();
-	private static final UUID BATTLE_MAP_ID = UUID.randomUUID();
 	private static final UUID BATTLE_MAP_PARTY_SCENARIO_ID = UUID.randomUUID();
 	private static final BigDecimal FIELD_X = new BigDecimal(4711);
 	private static final BigDecimal FIELD_Y = new BigDecimal(815);
@@ -56,12 +55,14 @@ class TokenPositionServiceImplTest {
 		void callsThePersistencePortMethodCorrectly() {
 			// Prepare
 			when(battleMapPartyScenario.getId()).thenReturn(BATTLE_MAP_PARTY_SCENARIO_ID);
+			when(token.getId()).thenReturn(TOKEN_ID);
 			// Run
 			unitUnderTest.updateTokenPosition(
 				new TokenPositionUpdateEvent(ID, token, battleMapPartyScenario, 1, FIELD_X, FIELD_Y, true)
 			);
 			// Check
-			verify(tokenUpdatePort, times(1)).updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, 1);
+			verify(tokenUpdatePort, times(1))
+				.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, FIELD_X, FIELD_Y, 1);
 		}
 	}
 }

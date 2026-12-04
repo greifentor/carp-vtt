@@ -149,7 +149,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_FieldX() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, null, FIELD_Y, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, null, FIELD_Y, COUNTER)
 			);
 		}
 
@@ -157,7 +157,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_FieldY() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, null, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, FIELD_X, null, COUNTER)
 			);
 		}
 
@@ -165,7 +165,7 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_Id() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(null, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(null, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, FIELD_X, FIELD_Y, COUNTER)
 			);
 		}
 
@@ -173,7 +173,15 @@ class TokenUpdatePersistenceJpaAdapterTest {
 		void throwsAnException_passingANullValueAs_MapId() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.updateTokenPosition(ID, null, FIELD_X, FIELD_Y, COUNTER)
+				() -> unitUnderTest.updateTokenPosition(ID, null, TOKEN_ID, FIELD_X, FIELD_Y, COUNTER)
+			);
+		}
+
+		@Test
+		void throwsAnException_passingANullValueAs_TokenId() {
+			assertThrows(
+				IllegalArgumentException.class,
+				() -> unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, null, FIELD_X, FIELD_Y, COUNTER)
 			);
 		}
 
@@ -187,9 +195,10 @@ class TokenUpdatePersistenceJpaAdapterTest {
 				.setId(ID);
 			when(battleMapPartyScenarioDboRepository.findById(BATTLE_MAP_PARTY_SCENARIO_ID))
 				.thenReturn(Optional.of(battleMapPartyScenarioDbo));
+			when(tokenDboRepository.findById(TOKEN_ID)).thenReturn(Optional.of(tokenDbo));
 			when(tokenMapDataDboRepository.findById(ID)).thenReturn(Optional.of(dbo));
 			// Run
-			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER);
+			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, FIELD_X, FIELD_Y, COUNTER);
 			// Check
 			assertEquals(FIELD_X, dbo.getFieldX());
 			assertEquals(FIELD_Y, dbo.getFieldY());
@@ -206,9 +215,10 @@ class TokenUpdatePersistenceJpaAdapterTest {
 				.setId(ID);
 			when(battleMapPartyScenarioDboRepository.findById(BATTLE_MAP_PARTY_SCENARIO_ID))
 				.thenReturn(Optional.of(battleMapPartyScenarioDbo));
+			when(tokenDboRepository.findById(TOKEN_ID)).thenReturn(Optional.of(tokenDbo));
 			when(tokenMapDataDboRepository.findById(ID)).thenReturn(Optional.of(dbo));
 			// Run
-			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, FIELD_X, FIELD_Y, COUNTER);
+			unitUnderTest.updateTokenPosition(ID, BATTLE_MAP_PARTY_SCENARIO_ID, TOKEN_ID, FIELD_X, FIELD_Y, COUNTER);
 			// Check
 			verify(tokenMapDataDboRepository, times(1)).save(dbo);
 		}

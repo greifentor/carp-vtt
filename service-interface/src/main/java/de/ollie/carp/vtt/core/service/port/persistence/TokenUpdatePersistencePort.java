@@ -13,6 +13,7 @@ public interface TokenUpdatePersistencePort {
 	UUID updateTokenPosition(
 		UUID tokenMapDataId,
 		UUID battleMapPartyScenarioId,
+		UUID tokenId,
 		BigDecimal fieldX,
 		BigDecimal fieldY,
 		int counter

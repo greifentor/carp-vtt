@@ -30,6 +30,7 @@ class TokenPositionServiceImpl implements TokenPositionService {
 			tokenUpdatePort.updateTokenPosition(
 				tokenPositionUpdateEvent.getEventId(),
 				tokenPositionUpdateEvent.getBattleMapPartyScenarioId(),
+				tokenPositionUpdateEvent.getTokenId(),
 				tokenPositionUpdateEvent.getFieldX(),
 				tokenPositionUpdateEvent.getFieldY(),
 				tokenPositionUpdateEvent.getCounter()
