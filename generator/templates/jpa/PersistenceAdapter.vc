@@ -90,7 +90,7 @@ import ${Import};
 
 	@Override
 	public List<${ClassName}> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAll#if((!$Class.getPropertiesWithName("order").isEmpty()))Ordered#end());
 	}
 
 	@Override
