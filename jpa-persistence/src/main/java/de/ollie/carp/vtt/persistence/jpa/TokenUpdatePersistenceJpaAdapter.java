@@ -90,11 +90,9 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 		TokenDbo tokenDbo = tokenDboRepository
 			.findById(tokenId)
 			.orElseThrow(() -> new NoSuchElementException("Token with id not found: " + tokenId));
-		System.out.println("tokenMapDataId -   " + tokenMapDataId);
 		return tokenMapDataDboRepository
 			.findById(tokenMapDataId)
 			.map(tmps -> {
-				System.out.println("read - " + tmps.getId());
 				tmps.setFieldX(fieldX).setFieldY(fieldY);
 				tokenMapDataDboRepository.save(tmps);
 				return tokenMapDataId;
@@ -107,8 +105,6 @@ public class TokenUpdatePersistenceJpaAdapter implements TokenUpdatePersistenceP
 					.setFieldX(fieldX)
 					.setFieldY(fieldY)
 					.setToken(tokenDbo);
-				System.out.println("new -  " + tmps.getId());
-				System.out.println(tmps);
 				tokenMapDataDboRepository.save(tmps);
 				return tmps.getId();
 			});

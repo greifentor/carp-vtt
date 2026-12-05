@@ -38,6 +38,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorDto'
+  /api/v1/battle-maps/{id}:
     delete:
       tags:
         - BattleMap

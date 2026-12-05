@@ -3,7 +3,6 @@ package de.ollie.carp.vtt.swing.component.select.battlemap;
 import de.ollie.carp.vtt.core.service.BattleMapService;
 import de.ollie.carp.vtt.core.service.model.BattleMap;
 import de.ollie.carp.vtt.core.service.model.BattleMapImpl;
-import de.ollie.carp.vtt.swing.UserConfiguration;
 import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.edit.battlemap.BattleMapEditJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.AbstractSelectJPanel;
@@ -23,19 +22,16 @@ import lombok.Generated;
 public class BattleMapSelectJPanel extends AbstractSelectJPanel<BattleMap> implements SelectionPanelObserver {
 
 	private final BattleMapService battleMapService;
-	private final UserConfiguration userConfiguration;
 
 	public BattleMapSelectJPanel(
 		BattleMapService battleMapService,
 		String className,
 		JDesktopPane desktopPane,
 		EditDialogComponentFactory editDialogComponentFactory,
-		SelectionPanelObserver observer,
-		UserConfiguration userConfiguration
+		SelectionPanelObserver observer
 	) {
 		super(desktopPane, className + "s", editDialogComponentFactory, observer);
 		this.battleMapService = battleMapService;
-		this.userConfiguration = userConfiguration;
 		updateTableSelection();
 	}
 
@@ -59,13 +55,7 @@ public class BattleMapSelectJPanel extends AbstractSelectJPanel<BattleMap> imple
 
 	@Override
 	protected void createEditInternalFrame(BattleMap selected) {
-		new BattleMapEditJInternalFrame(
-			selected,
-			getEditDialogComponentFactory(),
-			this,
-			getDesktopPane(),
-			userConfiguration
-		);
+		new BattleMapEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane());
 	}
 
 	@Override

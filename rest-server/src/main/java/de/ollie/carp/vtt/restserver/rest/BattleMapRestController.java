@@ -27,7 +27,17 @@ public class BattleMapRestController implements BattleMapApi {
 
 	@Override
 	public ResponseEntity<Void> removeBattleMap(UUID id) {
-		// TODO Auto-generated method stub
-		return null;
+		// BattleMap battleMap = battleMapService
+		// .findById(id).orElse(null);
+		// if (battleMap == null) {
+		// return ResponseEntity.notFound().build();
+		// }
+		try {
+			battleMapService.deleteBattleMap(id);
+			return ResponseEntity.ok().build();
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw e;
+		}
 	}
 }

@@ -24,29 +24,19 @@ public class BattleMapSelectJInternalFrame
 	private static final String CLASS_NAME = "BattleMap";
 
 	private final BattleMapService battleMapService;
-	private final UserConfiguration userConfiguration;
 
 	public BattleMapSelectJInternalFrame(
 		BattleMapService battleMapService,
 		JDesktopPane desktopPane,
-		EditDialogComponentFactory editDialogComponentFactory,
-		UserConfiguration userConfiguration
+		EditDialogComponentFactory editDialogComponentFactory
 	) {
 		super(desktopPane, CLASS_NAME, editDialogComponentFactory);
 		this.battleMapService = battleMapService;
-		this.userConfiguration = userConfiguration;
 		finishConstruct();
 	}
 
 	@Override
 	protected AbstractSelectJPanel<BattleMap> createSelectPanel() {
-		return new BattleMapSelectJPanel(
-			battleMapService,
-			CLASS_NAME,
-			desktopPane,
-			editDialogComponentFactory,
-			this,
-			userConfiguration
-		);
+		return new BattleMapSelectJPanel(battleMapService, CLASS_NAME, desktopPane, editDialogComponentFactory, this);
 	}
 }

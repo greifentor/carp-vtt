@@ -7,7 +7,7 @@ classes:
       - name: order
         value: name
       - name: owner-logic
-        value: private-only
+        value: public-private
       - name: rest-pushes
         value: true
       - name: swing-gui

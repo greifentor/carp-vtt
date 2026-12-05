@@ -10,8 +10,6 @@ import de.ollie.carp.vtt.core.service.TokenMapDataService;
 import de.ollie.carp.vtt.core.service.TokenPositionService;
 import de.ollie.carp.vtt.core.service.TokenService;
 import de.ollie.carp.vtt.core.service.UuidService;
-import de.ollie.carp.vtt.core.service.model.BattleMap;
-import de.ollie.carp.vtt.core.service.model.BattleMapImpl;
 import de.ollie.carp.vtt.core.service.port.filesystem.BinaryFileAccessPort;
 import de.ollie.carp.vtt.core.service.port.web.BattleMapWebPort;
 import de.ollie.carp.vtt.core.service.port.web.TokenPositionWebPort;
@@ -24,6 +22,7 @@ import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.SimplifiedInternalFrameListener;
 import de.ollie.carp.vtt.swing.component.SimplifiedInternalFrameListener.EventType;
 import de.ollie.carp.vtt.swing.component.SimplifiedWindowListener;
+import de.ollie.carp.vtt.swing.component.select.battlemap.BattleMapSelectJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.party.PartySelectJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.scenario.ScenarioSelectJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.token.TokenSelectJInternalFrame;
@@ -148,25 +147,7 @@ public class ApplicationFrame
 	@Override
 	public void menuItemSelected(MenuItemIdentifier selectedMenuItem) {
 		if (selectedMenuItem == MenuItemIdentifier.EDIT_BATTLE_MAP) {
-			new BattleMapEditJInternalFrame(
-				new BattleMapImpl(),
-				swingComponentFactory,
-				desktopPane,
-				new BattleMapEditJInternalFrame.Observer() {
-					@Override
-					public void deleted() {
-						// NOP
-					}
-
-					@Override
-					public void updated(BattleMap battleMapToSave) {
-						battleMapToSave = battleMapService.updateBattleMap(battleMapToSave);
-						battleMapWebPort.pushBattleMap(battleMapToSave);
-					}
-				}
-			)
-				.prepare()
-				.setVisible(true);
+			new BattleMapSelectJInternalFrame(battleMapService, desktopPane, editDialogComponentFactory);
 		} else if (selectedMenuItem == MenuItemIdentifier.EDIT_TOKEN) {
 			new TokenSelectJInternalFrame(tokenService, desktopPane, editDialogComponentFactory);
 		} else if (selectedMenuItem == MenuItemIdentifier.EDIT_PARTY) {

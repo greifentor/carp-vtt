@@ -5,13 +5,14 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
 import de.ollie.carp.vtt.core.service.model.BattleMap;
 import de.ollie.carp.vtt.core.service.model.BattleMapImpl;
-import de.ollie.carp.vtt.swing.UserConfiguration;
+import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.FileUploadField;
 import de.ollie.carp.vtt.swing.component.ItemProvider;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditPanel;
 import java.awt.GridLayout;
 import java.util.Map;
 import java.util.UUID;
+import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import lombok.Generated;
@@ -24,34 +25,36 @@ import lombok.Generated;
 @Generated
 public class BattleMapEditJPanel extends AbstractEditPanel<BattleMap> {
 
-	private final UserConfiguration userConfiguration;
-
 	private JTextField textFieldName;
 	private FileUploadField uploadFieldImageContent;
+	private JCheckBox checkBoxPublic;
 
-	public BattleMapEditJPanel(
-		BattleMap toEdit,
-		Map<String, ItemProvider<?>> itemProviders,
-		UserConfiguration userConfiguration
-	) {
+	public BattleMapEditJPanel(BattleMap toEdit, Map<String, ItemProvider<?>> itemProviders) {
 		super(toEdit, itemProviders);
-		this.userConfiguration = userConfiguration;
 		prepare();
 	}
 
 	@Override
 	protected JPanel createLabelPanel(BattleMap toEdit) {
-		return createLabelSubPanel("Name:", "Image Content:");
+		return UserContext.isManagePublicRightSet()
+			? createLabelSubPanel("Name:", "Image Content:", "Public:")
+			: createLabelSubPanel("Name:", "Image Content:");
 	}
 
 	@Override
 	protected JPanel createComponentPanel(BattleMap toEdit, Map<String, ItemProvider<?>> itemProviders) {
-		JPanel p = new JPanel(new GridLayout(2, 1, HGAP, VGAP));
+		JPanel p = new JPanel(new GridLayout(UserContext.isManagePublicRightSet() ? 2 + 1 : 2, 1, HGAP, VGAP));
 		textFieldName = new JTextField(toEdit.getName(), 40);
 		p.add(textFieldName);
 		uploadFieldImageContent =
 			new FileUploadField(toEdit.getImageContent() != null ? toEdit.getImageContent().length : -1);
 		p.add(uploadFieldImageContent);
+		checkBoxPublic = new JCheckBox();
+		if (UserContext.isManagePublicRightSet()) {
+			checkBoxPublic = new JCheckBox();
+			checkBoxPublic.setSelected(toEdit.getOwner() == null);
+			p.add(checkBoxPublic);
+		}
 		return p;
 	}
 
@@ -63,7 +66,9 @@ public class BattleMapEditJPanel extends AbstractEditPanel<BattleMap> {
 		model.setImageContent(
 			uploadFieldImageContent.hasContent() ? uploadFieldImageContent.getContent() : toEdit.getImageContent()
 		);
-		model.setOwner(userConfiguration.getUserId());
+		model.setOwner(
+			UserContext.isManagePublicRightSet() && checkBoxPublic.isSelected() ? null : UserContext.getUserId()
+		);
 		return model;
 	}
 }
