@@ -7,11 +7,15 @@ import ${Properties.get("core-model-package")}.$Attribute.getTypeClassType().get
 import ${Properties.get("swing-gui-package")}.component.EditDialogComponentFactory;
 import ${Properties.get("swing-gui-package")}.component.ItemProvider;
 import ${Properties.get("swing-gui-package")}.component.edit.AbstractEditJInternalFrame;
+#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only") || $Class.hasPropertyWithNameAndValue("owner-logic", "public-private"))
+import de.ollie.carp.vtt.swing.UserContext;
+#end
 
 import java.util.Map;
 import javax.swing.JDesktopPane;
 import javax.swing.JPanel;
 import lombok.Generated;
+import lombok.Getter;
 
 #foreach($Import in $Imports)
 import ${Import};
@@ -28,6 +32,9 @@ import ${Import};
 @Generated
 public class ${ClassName}EditJInternalFrame extends AbstractEditJInternalFrame<${ClassName}> {
 
+	@Getter
+	private boolean newObject;
+
 	public ${ClassName}EditJInternalFrame(
 		${ClassName} toEdit,
 		#foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
@@ -36,13 +43,15 @@ public class ${ClassName}EditJInternalFrame extends AbstractEditJInternalFrame<$
 		#end
 		EditDialogComponentFactory editDialogComponentFactory,
 		Observer<${ClassName}> observer,
-		JDesktopPane desktopPane
+		JDesktopPane desktopPane,
+		boolean newObject
 	) {
 		super(desktopPane, "${Class.getNameSeparated(" ")}", toEdit, editDialogComponentFactory, observer, Map.of(
 		#foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
 		${ClassName}EditJPanel.${Attribute.getTypeClassType().getNameSeparated("_").toUpperCase()}_ITEM_PROVIDER_ID, ${Attribute.getTypeClassType().getNameAsAttribute()}s#if($foreach.hasNext), #end
 		#end
 		));
+		this.newObject = newObject;
 		prepare();
 	}
 
@@ -51,4 +60,18 @@ public class ${ClassName}EditJInternalFrame extends AbstractEditJInternalFrame<$
 		editPanel = new ${ClassName}EditJPanel(toEdit, itemProviders);
 		return editPanel;
 	}
+
+#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only") || $Class.hasPropertyWithNameAndValue("owner-logic", "public-private"))
+	@Override
+	protected boolean isEditable() {
+		return (
+			UserContext.isManagePublicRightSet() ||
+			(
+				(UserContext.getUserId().equals(getToEdit().getOwner()) || isNewObject()) &&
+				UserContext.isManagePrivateRightSet()
+			)
+		);
+	}
+
+#end
 }

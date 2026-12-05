@@ -207,4 +207,5 @@ public class ${ClassName}EditJPanel extends AbstractEditPanel<${ClassName}> {
 		#end
 		return model;
 	}
+
 }

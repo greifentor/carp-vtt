@@ -3,6 +3,7 @@ package de.ollie.carp.vtt.swing.component.select.scenario;
 import de.ollie.carp.vtt.core.service.ScenarioService;
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.core.service.model.ScenarioImpl;
+import de.ollie.carp.vtt.swing.UserConfiguration;
 import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.edit.scenario.ScenarioEditJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.AbstractSelectJPanel;
@@ -55,7 +56,7 @@ public class ScenarioSelectJPanel extends AbstractSelectJPanel<Scenario> impleme
 
 	@Override
 	protected void createEditInternalFrame(Scenario selected, boolean newObject) {
-		new ScenarioEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane());
+		new ScenarioEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane(), newObject);
 	}
 
 	@Override

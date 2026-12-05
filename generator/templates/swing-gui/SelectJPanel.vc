@@ -111,7 +111,7 @@ public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}>
 	}
 
 	@Override
-	protected void createEditInternalFrame(${ClassName} selected) {
+	protected void createEditInternalFrame(${ClassName} selected, boolean newObject) {
 		new ${ClassName}EditJInternalFrame(
 				selected,
 #foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
@@ -120,7 +120,8 @@ public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}>
 #end
 				getEditDialogComponentFactory(),
 				this,
-				getDesktopPane()
+				getDesktopPane(),
+				newObject
 		);
 	}
 
