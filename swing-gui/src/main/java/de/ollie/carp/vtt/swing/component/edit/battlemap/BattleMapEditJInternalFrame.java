@@ -42,18 +42,6 @@ public class BattleMapEditJInternalFrame extends AbstractEditJInternalFrame<Batt
 
 	@Override
 	protected boolean isEditable() {
-		System.out.println(
-			"pub:" +
-			UserContext.isManagePublicRightSet() +
-			"\npri:" +
-			UserContext.isManagePrivateRightSet() +
-			"\nuid:" +
-			UserContext.getUserId() +
-			"\nteo:" +
-			getToEdit().getOwner() +
-			"\nino:" +
-			isNewObject()
-		);
 		return (
 			UserContext.isManagePublicRightSet() ||
 			(

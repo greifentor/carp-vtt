@@ -3,6 +3,7 @@ package de.ollie.carp.vtt.swing.component.select;
 import static de.ollie.carp.vtt.swing.SwingConstants.HGAP;
 import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
+import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditJInternalFrame;
 import java.awt.BorderLayout;
@@ -66,11 +67,13 @@ public abstract class AbstractSelectJPanel<T>
 
 	private JPanel createButtonPanel() {
 		JPanel p = new JPanel(new FlowLayout(FlowLayout.RIGHT, HGAP, VGAP));
-		p.add(createCancelButton(() -> cancel()));
+		p.add(createCancelButton(this::cancel));
 		p.add(new JLabel("     "));
-		p.add(createNewButton(() -> create()));
+		if (UserContext.isManagePrivateRightSet() || UserContext.isManagePrivateRightSet()) {
+			p.add(createNewButton(this::create));
+		}
 		p.add(new JLabel("     "));
-		p.add(createSelectButton(() -> select()));
+		p.add(createSelectButton(this::select));
 		return p;
 	}
 
