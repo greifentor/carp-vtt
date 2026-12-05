@@ -16,8 +16,5 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface TokenMapDataDboRepository extends JpaRepository<TokenMapDataDbo, UUID> {
-	@Query("SELECT dbo FROM TokenMapDataDbo dbo")
-	List<TokenMapDataDbo> findAllOrdered();
-
 	List<TokenMapDataDbo> findAllByBattleMapPartyScenario(BattleMapPartyScenarioDbo battleMapPartyScenario);
 }

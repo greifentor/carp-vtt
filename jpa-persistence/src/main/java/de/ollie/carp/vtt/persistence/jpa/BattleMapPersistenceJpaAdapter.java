@@ -42,7 +42,7 @@ class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort {
 
 	@Override
 	public List<BattleMap> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

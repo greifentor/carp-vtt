@@ -43,7 +43,7 @@ class TokenPersistenceJpaAdapter implements TokenPersistencePort {
 
 	@Override
 	public List<Token> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

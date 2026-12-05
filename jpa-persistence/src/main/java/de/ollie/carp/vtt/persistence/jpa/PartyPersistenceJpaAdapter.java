@@ -43,7 +43,7 @@ class PartyPersistenceJpaAdapter implements PartyPersistencePort {
 
 	@Override
 	public List<Party> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

@@ -42,7 +42,7 @@ class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
 
 	@Override
 	public List<Scenario> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

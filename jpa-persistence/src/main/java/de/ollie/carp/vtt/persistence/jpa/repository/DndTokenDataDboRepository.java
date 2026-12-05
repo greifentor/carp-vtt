@@ -13,7 +13,4 @@ import org.springframework.stereotype.Repository;
  * Remove this comment to suspend class from generation process.
  */
 @Repository
-public interface DndTokenDataDboRepository extends JpaRepository<DndTokenDataDbo, UUID> {
-	@Query("SELECT dbo FROM DndTokenDataDbo dbo")
-	List<DndTokenDataDbo> findAllOrdered();
-}
+public interface DndTokenDataDboRepository extends JpaRepository<DndTokenDataDbo, UUID> {}

@@ -19,9 +19,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface BattleMapPartyScenarioDboRepository extends JpaRepository<BattleMapPartyScenarioDbo, UUID> {
-	@Query("SELECT dbo FROM BattleMapPartyScenarioDbo dbo")
-	List<BattleMapPartyScenarioDbo> findAllOrdered();
-
 	Optional<TokenMapDataDbo> findByBattleMapAndPartyAndScenario(
 		BattleMapDbo battleMap,
 		PartyDbo party,
