@@ -6,7 +6,7 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.PartyImpl;
 import de.ollie.carp.vtt.core.service.model.RuleSystem;
-import de.ollie.carp.vtt.swing.UserConfiguration;
+import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.ItemProvider;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditPanel;
 import java.awt.GridLayout;
@@ -26,18 +26,11 @@ import lombok.Generated;
 @Generated
 public class PartyEditJPanel extends AbstractEditPanel<Party> {
 
-	private final UserConfiguration userConfiguration;
-
 	private JTextField textFieldName;
 	private JComboBox<RuleSystem> comboBoxRuleSystem;
 
-	public PartyEditJPanel(
-		Party toEdit,
-		Map<String, ItemProvider<?>> itemProviders,
-		UserConfiguration userConfiguration
-	) {
+	public PartyEditJPanel(Party toEdit, Map<String, ItemProvider<?>> itemProviders) {
 		super(toEdit, itemProviders);
-		this.userConfiguration = userConfiguration;
 		prepare();
 	}
 
@@ -63,7 +56,7 @@ public class PartyEditJPanel extends AbstractEditPanel<Party> {
 		model.setId(toEdit.getId());
 		model.setName(textFieldName.getText());
 		model.setRuleSystem(((RuleSystem) comboBoxRuleSystem.getSelectedItem()));
-		model.setOwner(userConfiguration.getUserId());
+		model.setOwner(UserContext.getUserId());
 		return model;
 	}
 }

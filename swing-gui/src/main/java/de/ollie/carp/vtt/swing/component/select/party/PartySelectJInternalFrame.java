@@ -2,7 +2,6 @@ package de.ollie.carp.vtt.swing.component.select.party;
 
 import de.ollie.carp.vtt.core.service.PartyService;
 import de.ollie.carp.vtt.core.service.model.Party;
-import de.ollie.carp.vtt.swing.UserConfiguration;
 import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.select.AbstractSelectJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.AbstractSelectJPanel;
@@ -22,29 +21,19 @@ public class PartySelectJInternalFrame extends AbstractSelectJInternalFrame<Part
 	private static final String CLASS_NAME = "Party";
 
 	private final PartyService partyService;
-	private final UserConfiguration userConfiguration;
 
 	public PartySelectJInternalFrame(
 		PartyService partyService,
 		JDesktopPane desktopPane,
-		EditDialogComponentFactory editDialogComponentFactory,
-		UserConfiguration userConfiguration
+		EditDialogComponentFactory editDialogComponentFactory
 	) {
 		super(desktopPane, CLASS_NAME, editDialogComponentFactory);
 		this.partyService = partyService;
-		this.userConfiguration = userConfiguration;
 		finishConstruct();
 	}
 
 	@Override
 	protected AbstractSelectJPanel<Party> createSelectPanel() {
-		return new PartySelectJPanel(
-			partyService,
-			CLASS_NAME,
-			desktopPane,
-			editDialogComponentFactory,
-			this,
-			userConfiguration
-		);
+		return new PartySelectJPanel(partyService, CLASS_NAME, desktopPane, editDialogComponentFactory, this);
 	}
 }

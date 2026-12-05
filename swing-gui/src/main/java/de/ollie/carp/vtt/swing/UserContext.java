@@ -31,4 +31,8 @@ public class UserContext {
 	public static boolean isManagePublicRightSet() {
 		return (userRights != null) && userRights.contains("MANAGE_PUBLIC");
 	}
+
+	public static boolean isManagePrivateRightSet() {
+		return (userRights != null) && userRights.contains("MANAGE_PRIVATE");
+	}
 }

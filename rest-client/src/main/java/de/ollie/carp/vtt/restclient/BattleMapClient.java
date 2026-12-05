@@ -47,7 +47,6 @@ public class BattleMapClient {
 
 	public void removeBattleMap(UUID idToDelete) {
 		try {
-			System.out.println(idToDelete);
 			BattleMapApi api = getApiClient();
 			api.removeBattleMap(idToDelete);
 		} catch (ApiException ae) {

@@ -3,8 +3,6 @@ package de.ollie.carp.vtt.swing.component.select.party;
 import de.ollie.carp.vtt.core.service.PartyService;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.PartyImpl;
-import de.ollie.carp.vtt.core.service.model.RuleSystem;
-import de.ollie.carp.vtt.swing.UserConfiguration;
 import de.ollie.carp.vtt.swing.component.EditDialogComponentFactory;
 import de.ollie.carp.vtt.swing.component.edit.party.PartyEditJInternalFrame;
 import de.ollie.carp.vtt.swing.component.select.AbstractSelectJPanel;
@@ -24,19 +22,16 @@ import lombok.Generated;
 public class PartySelectJPanel extends AbstractSelectJPanel<Party> implements SelectionPanelObserver {
 
 	private final PartyService partyService;
-	private final UserConfiguration userConfiguration;
 
 	public PartySelectJPanel(
 		PartyService partyService,
 		String className,
 		JDesktopPane desktopPane,
 		EditDialogComponentFactory editDialogComponentFactory,
-		SelectionPanelObserver observer,
-		UserConfiguration userConfiguration
+		SelectionPanelObserver observer
 	) {
 		super(desktopPane, className + "s", editDialogComponentFactory, observer);
 		this.partyService = partyService;
-		this.userConfiguration = userConfiguration;
 		updateTableSelection();
 	}
 
@@ -60,8 +55,8 @@ public class PartySelectJPanel extends AbstractSelectJPanel<Party> implements Se
 	}
 
 	@Override
-	protected void createEditInternalFrame(Party selected) {
-		new PartyEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane(), userConfiguration);
+	protected void createEditInternalFrame(Party selected, boolean newObject) {
+		new PartyEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane());
 	}
 
 	@Override

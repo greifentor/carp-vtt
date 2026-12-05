@@ -5,7 +5,7 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.core.service.model.ScenarioImpl;
-import de.ollie.carp.vtt.swing.UserConfiguration;
+import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.ItemProvider;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditPanel;
 import java.awt.GridLayout;
@@ -23,17 +23,10 @@ import lombok.Generated;
 @Generated
 public class ScenarioEditJPanel extends AbstractEditPanel<Scenario> {
 
-	private final UserConfiguration userConfiguration;
-
 	private JTextField textFieldName;
 
-	public ScenarioEditJPanel(
-		Scenario toEdit,
-		Map<String, ItemProvider<?>> itemProviders,
-		UserConfiguration userConfiguration
-	) {
+	public ScenarioEditJPanel(Scenario toEdit, Map<String, ItemProvider<?>> itemProviders) {
 		super(toEdit, itemProviders);
-		this.userConfiguration = userConfiguration;
 		prepare();
 	}
 
@@ -55,7 +48,7 @@ public class ScenarioEditJPanel extends AbstractEditPanel<Scenario> {
 		Scenario model = new ScenarioImpl();
 		model.setId(toEdit.getId());
 		model.setName(textFieldName.getText());
-		model.setOwner(userConfiguration.getUserId());
+		model.setOwner(UserContext.getUserId());
 		return model;
 	}
 }

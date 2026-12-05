@@ -110,7 +110,6 @@ public class BattleMapEditJInternalFrame extends JInternalFrame implements Edito
 		if (uploadFieldImage.hasContent()) {
 			objectToEdit.setImageContent(uploadFieldImage.getContent());
 		}
-		System.out.println("\n\n" + objectToEdit);
 		return objectToEdit;
 	}
 }

@@ -120,14 +120,14 @@ public abstract class AbstractSelectJPanel<T>
 	private void select() {
 		int[] selectedIndices = tableSelection.getSelectedRows();
 		for (int i = 0, leni = selectedIndices.length; i < leni; i++) {
-			createEditInternalFrame(objectsToSelect.get(selectedIndices[i]));
+			createEditInternalFrame(objectsToSelect.get(selectedIndices[i]), false);
 		}
 	}
 
-	protected abstract void createEditInternalFrame(T selected);
+	protected abstract void createEditInternalFrame(T selected, boolean newObject);
 
 	private void create() {
-		createEditInternalFrame(createNewObject());
+		createEditInternalFrame(createNewObject(), true);
 	}
 
 	protected abstract T createNewObject();

@@ -43,9 +43,6 @@ import ${Import};
 public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}> implements SelectionPanelObserver {
 
 	private final ${ClassName}Service ${ClassNameAsAttribute}Service;
-	#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-	private final UserConfiguration userConfiguration;
-	#end
 #foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
 #set($TypeClassName = $Attribute.getTypeClassType())
 	private final ${TypeClassName.getName()}Service ${TypeClassName.getNameAsAttribute()}Service;
@@ -60,8 +57,7 @@ public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}>
 		String className,
 		JDesktopPane desktopPane,
 		EditDialogComponentFactory editDialogComponentFactory,
-		SelectionPanelObserver observer#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only")),
-		UserConfiguration userConfiguration#end
+		SelectionPanelObserver observer
 	) {
 		super(desktopPane, className + "s", editDialogComponentFactory, observer);
 		this.${ClassNameAsAttribute}Service = ${ClassNameAsAttribute}Service;
@@ -69,9 +65,6 @@ public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}>
 #set($TypeClassName = $Attribute.getTypeClassType())
 		this.${TypeClassName.getNameAsAttribute()}Service = ${TypeClassName.getNameAsAttribute()}Service;
 #end
-		#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-		this.userConfiguration = userConfiguration;
-		#end
 		updateTableSelection();
 	}
 
@@ -127,8 +120,7 @@ public class ${ClassName}SelectJPanel extends AbstractSelectJPanel<${ClassName}>
 #end
 				getEditDialogComponentFactory(),
 				this,
-				getDesktopPane()#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only")),
-				userConfiguration#end
+				getDesktopPane()
 		);
 	}
 

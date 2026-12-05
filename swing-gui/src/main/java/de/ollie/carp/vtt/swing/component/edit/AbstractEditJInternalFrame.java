@@ -77,11 +77,17 @@ public abstract class AbstractEditJInternalFrame<T> extends JInternalFrame {
 	private JPanel createButtonPanel(Observer<T> observer) {
 		JPanel p = new JPanel(new FlowLayout(FlowLayout.RIGHT, HGAP, VGAP));
 		p.add(createCancelButton(observer));
-		p.add(new JLabel("     "));
-		p.add(createDeleteButton(observer));
-		p.add(new JLabel("     "));
-		p.add(componentFactory.createSaveButton(observer, this));
+		if (isEditable()) {
+			p.add(new JLabel("     "));
+			p.add(createDeleteButton(observer));
+			p.add(new JLabel("     "));
+			p.add(componentFactory.createSaveButton(observer, this));
+		}
 		return p;
+	}
+
+	protected boolean isEditable() {
+		return true;
 	}
 
 	private JButton createCancelButton(Observer<T> observer) {

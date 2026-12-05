@@ -6,7 +6,7 @@ import static ${Properties.get("swing-gui-package")}.SwingConstants.VGAP;
 import ${Properties.get("core-model-package")}.${ClassName};
 import ${Properties.get("core-model-package")}.${ClassName}Impl;
 #if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-import de.ollie.carp.vtt.swing.UserConfiguration;
+import de.ollie.carp.vtt.swing.UserContext;
 #end
 #if ($Class.hasPropertyWithNameAndValue("owner-logic", "public-private"))
 import de.ollie.carp.vtt.swing.UserContext;
@@ -71,10 +71,6 @@ import ${Import};
 @Generated
 public class ${ClassName}EditJPanel extends AbstractEditPanel<${ClassName}> {
 
-	#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-	private final UserConfiguration userConfiguration;
-
-	#end
 #foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
 	public static final String ${Attribute.getTypeClassType().getNameSeparated("_").toUpperCase()}_ITEM_PROVIDER_ID = "${Attribute.getTypeClassType().getNameSeparated("-").toLowerCase()}-item-provider";
 	#if($foreach.hasNext)#else
@@ -100,12 +96,8 @@ public class ${ClassName}EditJPanel extends AbstractEditPanel<${ClassName}> {
 	private JCheckBox checkBoxPublic;
 #end
 
-	public ${ClassName}EditJPanel(${ClassName} toEdit, Map<String, ItemProvider<?>> itemProviders	#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only")), UserConfiguration userConfiguration#end
-) {
+	public ${ClassName}EditJPanel(${ClassName} toEdit, Map<String, ItemProvider<?>> itemProviders) {
 		super(toEdit, itemProviders);
-		#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-		this.userConfiguration = userConfiguration;
-		#end
 		prepare();
 	}
 
@@ -208,7 +200,7 @@ public class ${ClassName}EditJPanel extends AbstractEditPanel<${ClassName}> {
 		#end
 		#end
 		#if ($Class.hasPropertyWithNameAndValue("owner-logic", "private-only"))
-		model.setOwner(userConfiguration.getUserId());
+		model.setOwner(UserContext.getUserId());
 		#end
 		#if ($Class.hasPropertyWithNameAndValue("owner-logic", "public-private"))
 		model.setOwner(UserContext.isManagePublicRightSet() && checkBoxPublic.isSelected() ? null : UserContext.getUserId());

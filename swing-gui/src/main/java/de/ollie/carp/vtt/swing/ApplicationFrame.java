@@ -151,9 +151,9 @@ public class ApplicationFrame
 		} else if (selectedMenuItem == MenuItemIdentifier.EDIT_TOKEN) {
 			new TokenSelectJInternalFrame(tokenService, desktopPane, editDialogComponentFactory);
 		} else if (selectedMenuItem == MenuItemIdentifier.EDIT_PARTY) {
-			new PartySelectJInternalFrame(partyService, desktopPane, editDialogComponentFactory, userConfiguration);
+			new PartySelectJInternalFrame(partyService, desktopPane, editDialogComponentFactory);
 		} else if (selectedMenuItem == MenuItemIdentifier.EDIT_SCENARIO) {
-			new ScenarioSelectJInternalFrame(scenarioService, desktopPane, editDialogComponentFactory, userConfiguration);
+			new ScenarioSelectJInternalFrame(scenarioService, desktopPane, editDialogComponentFactory);
 		} else if (selectedMenuItem == MenuItemIdentifier.FILE_QUIT) {
 			System.exit(0);
 		} else if (selectedMenuItem == MenuItemIdentifier.MAP_OPEN) {

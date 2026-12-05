@@ -54,8 +54,8 @@ public class BattleMapSelectJPanel extends AbstractSelectJPanel<BattleMap> imple
 	}
 
 	@Override
-	protected void createEditInternalFrame(BattleMap selected) {
-		new BattleMapEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane());
+	protected void createEditInternalFrame(BattleMap selected, boolean newObject) {
+		new BattleMapEditJInternalFrame(selected, getEditDialogComponentFactory(), this, getDesktopPane(), newObject);
 	}
 
 	@Override
