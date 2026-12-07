@@ -5,7 +5,7 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.TokenImpl;
-import de.ollie.carp.vtt.core.service.model.TokenSize;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.FileUploadField;
 import de.ollie.carp.vtt.swing.component.ItemProvider;

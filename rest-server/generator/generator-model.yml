@@ -1,8 +1,15 @@
+title: Carp-VTT-Server
 classes:
   - name: BattleMap
     properties:
+      - name: implements
+        value: OwnerProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.OwnerProvider
       - name: order
         value: name
+      - name: owner-logic
+        value: public-private
     attributes:
       - name: id
         properties:
@@ -15,20 +22,86 @@ classes:
           properties:
             - name: import
               value: java.util.UUID
+      - name: imageContent
+        properties:
+          - name: suppress-to-string
+            value: true
+        type:
+          name: byte[]
       - name: name
         properties:
           - name: nullable
             value: false
         type:
           name: String
-      - name: image
-        properties:
-          - name: suppress-to-string
-            value: true
+          properties:
+            - name: length
+              value: 255
+      - name: owner
         type:
-          name: byte[]
-  - name: DndData
+          name: UUID
+          properties:
+            - name: import
+              value: java.util.UUID
+  - name: BattleMapPartyScenario
+    properties:
+      - name: persistence-method
+        value: Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario)
+      - name: persistence-override
+        value: true
+      - name: repository-method
+        value: Optional<TokenMapDataDbo> findByBattleMapAndPartyAndScenario(BattleMapDbo battleMap, PartyDbo party, ScenarioDbo scenario)
+      - name: repository-import
+        value: de.ollie.carp.vtt.restserver.persistence.jpa.dbo.BattleMapDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.restserver.persistence.jpa.dbo.PartyDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.restserver.persistence.jpa.dbo.ScenarioDbo
+      - name: repository-import
+        value: de.ollie.carp.vtt.restserver.persistence.jpa.dbo.TokenMapDataDbo
+      - name: repository-import
+        value: java.util.Optional
+      - name: service-method
+        value: Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario)
+      - name: import
+        value: de.ollie.carp.vtt.restserver.core.service.model.TokenMapData
+      - name: service-override
+        value: true
+      - name: import
+        value: java.util.Optional
+      - name: suppress-rest-controller
+        value: true
     attributes:
+      - name: battleMap
+        reference: true
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: BattleMap
+          properties:
+            - name: project-type
+              value: true
+      - name: party
+        reference: true
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: Party
+          properties:
+            - name: project-type
+              value: true
+      - name: scenario
+        reference: true
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: Scenario
+          properties:
+            - name: project-type
+              value: true
       - name: id
         properties:
           - name: nullable
@@ -40,19 +113,87 @@ classes:
           properties:
             - name: import
               value: java.util.UUID
+      - name: owner
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: UUID
+          properties:
+            - name: import
+              value: java.util.UUID
+  - name: DndTokenData
+    properties:
+      - name: suppress-rest-controller
+        value: true
+    attributes:
+      - name: maxHitPoints
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: int
+      - name: id
+        properties:
+          - name: nullable
+            value: false
+          - name: id
+            value: true
+        type:
+          name: UUID
+          properties:
+            - name: import
+              value: java.util.UUID
+  - name: DndTokenMapData
+    properties:
+      - name: suppress-rest-controller
+        value: true
+    attributes:
       - name: currentHitPoints
         properties:
           - name: nullable
             value: false
         type:
           name: int
-      - name: maxHitPoints
+      - name: deathSavingThrowsFail
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: int
+      - name: deathSavingThrowsSuccess
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: int
+      - name: id
+        properties:
+          - name: nullable
+            value: false
+          - name: id
+            value: true
+        type:
+          name: UUID
+          properties:
+            - name: import
+              value: java.util.UUID
+      - name: temporaryHitPoints
+        properties:
+          - name: nullable
+            value: false
         type:
           name: int
   - name: Party
     properties:
+      - name: implements
+        value: OwnerProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.OwnerProvider
       - name: order
         value: name
+      - name: owner-logic
+        value: private-only
     attributes:
       - name: id
         properties:
@@ -71,6 +212,9 @@ classes:
             value: false
         type:
           name: String
+          properties:
+            - name: length
+              value: 255
       - name: owner
         type:
           name: UUID
@@ -79,6 +223,9 @@ classes:
               value: java.util.UUID
       - name: ruleSystem
         enum: true
+        properties:
+          - name: nullable
+            value: false
         type:
           name: RuleSystem
           properties:
@@ -86,10 +233,17 @@ classes:
               value: true
   - name: Scenario
     properties:
+      - name: implements
+        value: OwnerProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.OwnerProvider
       - name: order
         value: name
+      - name: owner-logic
+        value: private-only
     attributes:
       - name: id
+        default-value: UUID.randomUUID()
         properties:
           - name: nullable
             value: false
@@ -106,6 +260,9 @@ classes:
             value: false
         type:
           name: String
+          properties:
+            - name: length
+              value: 255
       - name: owner
         type:
           name: UUID
@@ -114,10 +271,23 @@ classes:
               value: java.util.UUID
   - name: Token
     properties:
+      - name: implements
+        value: OwnerProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.OwnerProvider
+      - name: implements
+        value: TokenInfoProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.TokenInfoProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.TokenSize
       - name: order
         value: name
+      - name: owner-logic
+        value: public-private
     attributes:
       - name: id
+        default-value: UUID.randomUUID()
         properties:
           - name: nullable
             value: false
@@ -128,20 +298,21 @@ classes:
           properties:
             - name: import
               value: java.util.UUID
+      - name: image
+        properties:
+          - name: suppress-to-string
+            value: true
+        type:
+          name: byte[]
       - name: name
         properties:
           - name: nullable
             value: false
         type:
           name: String
-      - name: imageContent
-        properties:
-          - name: suppress-to-string
-            value: true
-          - name: alternative-db-field-name
-            value: IMAGE
-        type:
-          name: byte[]
+          properties:
+            - name: length
+              value: 255
       - name: owner
         type:
           name: UUID
@@ -150,13 +321,79 @@ classes:
               value: java.util.UUID
       - name: tokenSize
         enum: true
+        properties:
+          - name: suppress-import
+            value: true
         type:
           name: TokenSize
           properties:
             - name: project-type
               value: true
-  - name: TokenPosition
+  - name: TokenMapData
+    properties:
+      - name: service-method
+        value: Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario)
+      - name: service-override
+        value: true
+      - name: suppress-rest-controller
+        value: true
     attributes:
+      - name: battleMapPartyScenario
+        reference: true
+        properties:
+          - name: nullable
+            value: false
+          - name: findAllBy
+            value: true
+        type:
+          name: BattleMapPartyScenario
+          properties:
+            - name: project-type
+              value: true
+      - name: token
+        reference: true
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: Token
+          properties:
+            - name: project-type
+              value: true
+      - name: counter
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: int
+      - name: fieldX
+        properties:
+          - name: nullable
+            value: false
+          - name: import
+            value: java.math.BigDecimal
+        type:
+          name: BigDecimal
+          properties:
+            - name: import
+              value: java.math.BigDecimal
+      - name: fieldY
+        properties:
+          - name: nullable
+            value: false
+          - name: import
+            value: java.math.BigDecimal
+        type:
+          name: BigDecimal
+          properties:
+            - name: import
+              value: java.math.BigDecimal
+      - name: selected
+        properties:
+          - name: nullable
+            value: false
+        type:
+          name: boolean
       - name: id
         properties:
           - name: nullable
@@ -168,79 +405,8 @@ classes:
           properties:
             - name: import
               value: java.util.UUID
-      - name: battleMapId
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: UUID
-          properties:
-            - name: import
-              value: java.util.UUID
-      - name: counter
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: int
-      - name: coordinateX
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: int
-      - name: coordinateY
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: int
-      - name: dndDataId
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: UUID
-          properties:
-            - name: import
-              value: java.util.UUID
-      - name: partyId
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: UUID
-          properties:
-            - name: import
-              value: java.util.UUID
-      - name: scenarioId
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: UUID
-          properties:
-            - name: import
-              value: java.util.UUID
-      - name: tokenId
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: UUID
-          properties:
-            - name: import
-              value: java.util.UUID
-      - name: selected
-        properties:
-          - name: nullable
-            value: false
-        type:
-          name: boolean
   - name: User
     properties:
-      - name: order
-        value: name
       - name: suppress-rest-controller
         value: true
     attributes:
@@ -268,29 +434,18 @@ classes:
         type:
           name: String
 enums:
-  - name: AccessRight
-    properties:
-      - name: suppress-persistence
-        value: true
-    identifiers:
-    - CREATE_OWN
-    - CREATE_PUBLISHED
-    - DELETE_OWN
-    - DELETE_PUBLISHED
-    - RETRIEVE_OWN
-    - RETRIEVE_PUBLISHED
-    - UPDATE_OWN
-    - UPDATE_POSITION
-    - UPDATE_PUBLISHED
   - name: RuleSystem
     identifiers:
-    - DND
-    - NONE
+      - DND
+      - NONE
   - name: TokenSize
+    properties:
+      - name: suppress-service
+        value: true
     identifiers:
-    - TINY
-    - SMALL
-    - MEDIUM
-    - LARGE
-    - HUGE
-    - GARGANTUAN
+      - TINY
+      - SMALL
+      - MEDIUM
+      - LARGE
+      - HUGE
+      - GARGANTUAN

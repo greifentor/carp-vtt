@@ -1,21 +1,21 @@
 package de.ollie.carp.vtt.restserver.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import java.util.UUID;
-import lombok.Data;
 import lombok.Generated;
-import lombok.experimental.Accessors;
 
 /**
  * GENERATED CODE - DO NOT TOUCH
  *
  * Remove this comment to suspend class from generation process.
  */
-@Accessors(chain = true)
-@Data
 @Generated
-public class Scenario {
+public interface Scenario extends OwnerProvider {
+	UUID getId();
+	String getName();
+	UUID getOwner();
 
-	private UUID id;
-	private String name;
-	private UUID owner;
+	void setId(UUID id);
+	void setName(String name);
+	void setOwner(UUID owner);
 }

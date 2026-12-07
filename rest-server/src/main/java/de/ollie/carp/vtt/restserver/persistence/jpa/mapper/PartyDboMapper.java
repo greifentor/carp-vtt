@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa.mapper;
 
 import de.ollie.carp.vtt.restserver.core.service.model.Party;
+import de.ollie.carp.vtt.restserver.core.service.model.PartyImpl;
 import de.ollie.carp.vtt.restserver.persistence.jpa.dbo.PartyDbo;
 import java.util.List;
 import org.mapstruct.Mapper;
@@ -20,4 +21,9 @@ public interface PartyDboMapper {
 	PartyDbo toDbo(Party model);
 
 	List<PartyDbo> toDbos(List<Party> models);
+
+	@ObjectFactory
+	default Party createParty() {
+		return new PartyImpl();
+	}
 }

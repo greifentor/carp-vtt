@@ -22,15 +22,25 @@ properties:
 generators:
 # --- Service ---
   - type: CLASS
+    layer: service
     package: de.ollie.carp.vtt.restserver.core.service.model
-    resource-class-loader: org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
+    target-file-name: ${UnitName}Impl
+    path: generator
     template: templates/core/Model.vc
     properties:
       - name: target-path
         value: src/main/java
-      - name: suppress-project-type-imports
-        value: true
+  - type: CLASS
+    layer: service
+    package: de.ollie.carp.vtt.restserver.core.service.model
+    target-file-name: ${UnitName}
+    path: generator
+    template: templates/core/Interface.vc
+    properties:
+      - name: target-path
+        value: src/main/java
   - type: ENUM
+    layer: service
     package: de.ollie.carp.vtt.restserver.core.service.model
     suppress-when: classModel Load suppress-service HasProperty
     resource-class-loader: org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
@@ -39,43 +49,61 @@ generators:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: service
     package: de.ollie.carp.vtt.restserver.core.service.port.persistence
     suppress-when: classModel Load suppress-service HasProperty
     target-file-name: ${UnitName}PersistencePort
-    path: ../generator
+    path: generator
     template: templates/core/PersistencePort.vc
     properties:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: service
+    suppress-when: classModel Load suppress-service HasProperty
     package: de.ollie.carp.vtt.restserver.core.service
-    path: ./generator
     target-file-name: ${UnitName}Service
+    path: generator
     template: templates/core/Service.vc
     properties:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: service
+    suppress-when: classModel Load suppress-service HasProperty
+    package: de.ollie.carp.vtt.restserver.core.service.impl
+    unit-name-processing: ${UnitName} Generated${UnitName} classModel Load service-override HasProperty DropLastIfTrue
+    target-file-name: ${UnitName}ServiceImpl
+    path: generator
+    template: templates/core/ServiceImpl.vc
+    properties:
+      - name: target-path
+        value: src/main/java
+  - type: CLASS
+    layer: service
+    generate-when: classModel Load service-override HasProperty
     package: de.ollie.carp.vtt.restserver.core.service.impl
     target-file-name: ${UnitName}ServiceImpl
-    path: ./generator
-    template: templates/core/ServiceImpl.vc
+    path: generator
+    template: templates/core/OverrideServiceImpl.vc
     properties:
       - name: target-path
         value: src/main/java
 # --- JPA ---
   - type: CLASS
+    layer: persistence
     package: de.ollie.carp.vtt.restserver.persistence.jpa.dbo
     suppress-when: classModel Load suppress-persistence HasProperty
-    resource-class-loader: org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
+    path: generator
     target-file-name: ${UnitName}Dbo
-    template: templates/persistence/jpa/Dbo.vc
+    template: templates/jpa/Dbo.vc
     properties:
       - name: target-path
         value: src/main/java
   - type: ENUM
+    layer: persistence
     package: de.ollie.carp.vtt.restserver.persistence.jpa.dbo
-    suppress-when: propertyOwner Load suppress-persistence HasProperty
+    suppress-when: classModel Load suppress-persistence HasProperty 
     resource-class-loader: org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
     target-file-name: ${UnitName}Dbo
     template: templates/persistence/jpa/EnumDbo.vc
@@ -83,34 +111,49 @@ generators:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: persistence
     package: de.ollie.carp.vtt.restserver.persistence.jpa.mapper
     suppress-when: classModel Load suppress-persistence HasProperty
+    path: generator
     target-file-name: ${UnitName}DboMapper
-    path: ./generator
     template: templates/jpa/DboMapper.vc
     properties:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: persistence
     package: de.ollie.carp.vtt.restserver.persistence.jpa.repository
     suppress-when: classModel Load suppress-persistence HasProperty
     target-file-name: ${UnitName}DboRepository
-    path: ../generator
+    path: generator
     template: templates/jpa/DboRepository.vc
     properties:
       - name: target-path
         value: src/main/java
   - type: CLASS
+    layer: persistence
     package: de.ollie.carp.vtt.restserver.persistence.jpa
+    unit-name-processing: ${UnitName} Generated${UnitName} classModel Load persistence-override HasProperty DropLastIfTrue
     suppress-when: classModel Load suppress-persistence HasProperty
     target-file-name: ${UnitName}PersistenceJpaAdapter
-    path: ../generator
+    path: generator
     template: templates/jpa/PersistenceAdapter.vc
+    properties:
+      - name: target-path
+        value: src/main/java
+  - type: CLASS
+    layer: persistence
+    generate-when: classModel Load persistence-override HasProperty
+    package: de.ollie.carp.vtt.restserver.persistence.jpa
+    target-file-name: ${UnitName}PersistenceJpaAdapter
+    path: generator
+    template: templates/jpa/OverridePersistenceAdapter.vc
     properties:
       - name: target-path
         value: src/main/java
 # --- Rest ---
   - type: CLASS
+    layer: rest
     package: de.ollie.carp.vtt.restserver.rest.mapper
     suppress-when: classModel Load suppress-persistence HasProperty classModel Load suppress-rest-controller HasProperty Or
     path: generator

@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
  *
  * Remove this comment to suspend class from generation process.
  */
+@Deprecated
 @Accessors(chain = true)
 @Data
 @Generated

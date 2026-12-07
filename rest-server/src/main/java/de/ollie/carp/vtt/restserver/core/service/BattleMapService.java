@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMap;
 import java.util.List;
 import java.util.Optional;
@@ -13,7 +14,7 @@ import lombok.Generated;
  */
 @Generated
 public interface BattleMapService {
-	BattleMap createBattleMap(String name, byte[] image);
+	BattleMap createBattleMap(byte[] imageContent, String name, UUID owner);
 
 	void deleteBattleMap(UUID id);
 

@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.ScenarioPersistencePort;
 import de.ollie.carp.vtt.restserver.persistence.jpa.mapper.ScenarioDboMapper;
@@ -19,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
+class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
 
 	private final ScenarioDboMapper mapper;
 	private final ScenarioDboRepository repository;
@@ -42,7 +43,7 @@ public class ScenarioPersistenceJpaAdapter implements ScenarioPersistencePort {
 
 	@Override
 	public List<Scenario> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

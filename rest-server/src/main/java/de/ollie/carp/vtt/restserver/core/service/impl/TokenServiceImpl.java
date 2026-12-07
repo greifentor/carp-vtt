@@ -1,8 +1,10 @@
 package de.ollie.carp.vtt.restserver.core.service.impl;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.TokenService;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
-import de.ollie.carp.vtt.restserver.core.service.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.TokenPersistencePort;
 import jakarta.inject.Named;
 import java.util.List;
@@ -24,8 +26,8 @@ class TokenServiceImpl implements TokenService {
 	private final TokenPersistencePort tokenPersistencePort;
 
 	@Override
-	public Token createToken(String name, byte[] imageContent, UUID owner, TokenSize tokenSize) {
-		return tokenPersistencePort.create(name, imageContent, owner, tokenSize);
+	public Token createToken(byte[] image, String name, UUID owner, TokenSize tokenSize) {
+		return tokenPersistencePort.create(image, name, owner, tokenSize);
 	}
 
 	@Override

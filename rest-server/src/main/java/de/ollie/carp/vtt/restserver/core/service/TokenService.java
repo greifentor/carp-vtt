@@ -1,7 +1,9 @@
 package de.ollie.carp.vtt.restserver.core.service;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
-import de.ollie.carp.vtt.restserver.core.service.model.TokenSize;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,7 +16,7 @@ import lombok.Generated;
  */
 @Generated
 public interface TokenService {
-	Token createToken(String name, byte[] imageContent, UUID owner, TokenSize tokenSize);
+	Token createToken(byte[] image, String name, UUID owner, TokenSize tokenSize);
 
 	void deleteToken(UUID id);
 

@@ -1,6 +1,6 @@
 package de.ollie.carp.vtt.swing;
 
-import de.ollie.carp.vtt.core.service.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.graphics.manager.GraphicsManager;
 import de.ollie.carp.vtt.graphics.manager.model.TokenMap.MapToken;
 import jakarta.inject.Named;

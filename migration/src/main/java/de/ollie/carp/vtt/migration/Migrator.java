@@ -9,7 +9,7 @@ import de.ollie.carp.vtt.core.service.model.DndTokenData;
 import de.ollie.carp.vtt.core.service.model.DndTokenDataImpl;
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.TokenImpl;
-import de.ollie.carp.vtt.core.service.model.TokenSize;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.migration.dto.DndDataDTO;
 import de.ollie.carp.vtt.migration.dto.ImageDTO;
 import de.ollie.carp.vtt.migration.dto.ImageTypeDTO;

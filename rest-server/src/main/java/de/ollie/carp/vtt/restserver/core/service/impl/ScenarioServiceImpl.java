@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.impl;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.ScenarioService;
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.ScenarioPersistencePort;

@@ -1,21 +1,20 @@
 package de.ollie.carp.vtt.restserver.core.service.model;
 
 import java.util.UUID;
-import lombok.Data;
 import lombok.Generated;
-import lombok.experimental.Accessors;
 
 /**
  * GENERATED CODE - DO NOT TOUCH
  *
  * Remove this comment to suspend class from generation process.
  */
-@Accessors(chain = true)
-@Data
 @Generated
-public class User {
+public interface User {
+	UUID getId();
+	String getKey();
+	String getRights();
 
-	private UUID id;
-	private String key;
-	private String rights;
+	void setId(UUID id);
+	void setKey(String key);
+	void setRights(String rights);
 }

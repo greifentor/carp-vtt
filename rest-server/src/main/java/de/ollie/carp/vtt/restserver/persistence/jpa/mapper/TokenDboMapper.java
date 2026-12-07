@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa.mapper;
 
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
+import de.ollie.carp.vtt.restserver.core.service.model.TokenImpl;
 import de.ollie.carp.vtt.restserver.persistence.jpa.dbo.TokenDbo;
 import java.util.List;
 import org.mapstruct.Mapper;
@@ -20,4 +21,9 @@ public interface TokenDboMapper {
 	TokenDbo toDbo(Token model);
 
 	List<TokenDbo> toDbos(List<Token> models);
+
+	@ObjectFactory
+	default Token createToken() {
+		return new TokenImpl();
+	}
 }

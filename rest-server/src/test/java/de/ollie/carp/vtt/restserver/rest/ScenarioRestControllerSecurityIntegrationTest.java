@@ -9,7 +9,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import de.ollie.carp.vtt.restserver.core.service.ScenarioService;
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
+import de.ollie.carp.vtt.restserver.core.service.model.ScenarioImpl;
 import de.ollie.carp.vtt.restserver.core.service.model.User;
+import de.ollie.carp.vtt.restserver.core.service.model.UserImpl;
 import de.ollie.carp.vtt.restserver.persistence.jpa.dbo.UserDbo;
 import de.ollie.carp.vtt.restserver.persistence.jpa.mapper.UserDboMapper;
 import de.ollie.carp.vtt.restserver.persistence.jpa.repository.UserDboRepository;
@@ -72,9 +74,11 @@ class ScenarioRestControllerSecurityIntegrationTest {
 	}
 
 	private Scenario createScenario(UUID owner) {
-		return scenarioService.updateScenario(
-			new Scenario().setId(UUID.randomUUID()).setName("scenario-" + UUID.randomUUID()).setOwner(owner)
-		);
+		Scenario scenario = new ScenarioImpl();
+		scenario.setId(UUID.randomUUID());
+		scenario.setName("scenario-" + UUID.randomUUID());
+		scenario.setOwner(owner);
+		return scenarioService.updateScenario(scenario);
 	}
 
 	private String createToken(User user) {
@@ -109,10 +113,17 @@ class ScenarioRestControllerSecurityIntegrationTest {
 	@Nested
 	class Authentication {
 
+		private Scenario createScenarioNoOwner() {
+			Scenario scenario = new ScenarioImpl();
+			scenario.setId(UUID.randomUUID());
+			scenario.setName("name");
+			return scenario;
+		}
+
 		@Test
 		void returnsUnauthorized_whenNoAuthorizationHeaderIsPassed() throws Exception {
 			// Prepare
-			Scenario scenario = new Scenario().setId(UUID.randomUUID()).setName("name");
+			Scenario scenario = createScenarioNoOwner();
 			// Run & Check
 			mockMvc.perform(putScenario(scenario)).andExpect(status().isUnauthorized());
 		}
@@ -120,7 +131,7 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		@Test
 		void returnsUnauthorized_whenAuthorizationHeaderIsNotABearer() throws Exception {
 			// Prepare
-			Scenario scenario = new Scenario().setId(UUID.randomUUID()).setName("name");
+			Scenario scenario = createScenarioNoOwner();
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, "Basic dXNlcjpwYXNzd29yZA=="))
@@ -130,7 +141,7 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		@Test
 		void returnsUnauthorized_whenBearerTokenIsMalformed() throws Exception {
 			// Prepare
-			Scenario scenario = new Scenario().setId(UUID.randomUUID()).setName("name");
+			Scenario scenario = createScenarioNoOwner();
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer("not-a-jwt")))
@@ -164,10 +175,10 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		@Test
 		void returnsUnauthorized_whenTokenBelongsToAnUnknownUser() throws Exception {
 			// Prepare
-			User unknownUser = new User()
-				.setId(UUID.randomUUID())
-				.setKey(UUID.randomUUID().toString())
-				.setRights("MANAGE_PUBLIC");
+			User unknownUser = new UserImpl();
+			unknownUser.setId(UUID.randomUUID());
+			unknownUser.setKey(UUID.randomUUID().toString());
+			unknownUser.setRights("MANAGE_PUBLIC");
 			Scenario scenario = createScenario(null);
 			// Run & Check
 			mockMvc
@@ -183,7 +194,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsOk_whenUserHasManagePrivateRight_andScenarioHasAnOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(user.getId()).setName("changed");
+			Scenario scenario = createScenario(user.getId());
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -194,7 +206,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void persistsTheChange_whenUserHasManagePrivateRight_andScenarioHasAnOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(user.getId()).setName("changed-private");
+			Scenario scenario = createScenario(user.getId());
+			scenario.setName("changed-private");
 			// Run
 			mockMvc.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))));
 			// Check
@@ -205,7 +218,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsForbidden_whenUserHasManagePrivateRight_andScenarioHasNoOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(null).setName("changed");
+			Scenario scenario = createScenario(null);
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -216,7 +230,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsOk_whenUserHasManagePublicRight_andScenarioHasNoOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PUBLIC");
-			Scenario scenario = createScenario(null).setName("changed");
+			Scenario scenario = createScenario(null);
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -227,7 +242,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsForbidden_whenUserHasManagePublicRight_andScenarioHasAnOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PUBLIC");
-			Scenario scenario = createScenario(user.getId()).setName("changed");
+			Scenario scenario = createScenario(user.getId());
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -238,7 +254,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsOk_whenUserHasBothRights_andScenarioHasNoOwner() throws Exception {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE,MANAGE_PUBLIC");
-			Scenario scenario = createScenario(null).setName("changed");
+			Scenario scenario = createScenario(null);
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -249,7 +266,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 		void returnsForbidden_whenUserHasNoManageRight() throws Exception {
 			// Prepare
 			User user = createUser("READ");
-			Scenario scenario = createScenario(user.getId()).setName("changed");
+			Scenario scenario = createScenario(user.getId());
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -261,7 +279,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE");
 			User otherUser = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(otherUser.getId()).setName("changed");
+			Scenario scenario = createScenario(otherUser.getId());
+			scenario.setName("changed");
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -273,7 +292,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 			// Prepare
 			User user = createUser("MANAGE_PRIVATE");
 			User otherUser = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(otherUser.getId()).setOwner(user.getId());
+			Scenario scenario = createScenario(otherUser.getId());
+			scenario.setOwner(user.getId());
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -286,11 +306,12 @@ class ScenarioRestControllerSecurityIntegrationTest {
 			User user = createUser("MANAGE_PRIVATE");
 			User otherUser = createUser("MANAGE_PRIVATE");
 			Scenario scenario = createScenario(otherUser.getId());
+			Scenario putScenario = new ScenarioImpl();
+			putScenario.setId(scenario.getId());
+			putScenario.setName(scenario.getName());
+			putScenario.setOwner(user.getId());
 			// Run
-			mockMvc.perform(
-				putScenario(new Scenario().setId(scenario.getId()).setName(scenario.getName()).setOwner(user.getId()))
-					.header(HttpHeaders.AUTHORIZATION, bearer(createToken(user)))
-			);
+			mockMvc.perform(putScenario(putScenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))));
 			// Check
 			assertEquals(otherUser.getId(), scenarioService.findById(scenario.getId()).get().getOwner());
 		}
@@ -300,7 +321,8 @@ class ScenarioRestControllerSecurityIntegrationTest {
 			// Prepare
 			User user = createUser("MANAGE_PUBLIC");
 			User otherUser = createUser("MANAGE_PRIVATE");
-			Scenario scenario = createScenario(otherUser.getId()).setOwner(null);
+			Scenario scenario = createScenario(otherUser.getId());
+			scenario.setOwner(null);
 			// Run & Check
 			mockMvc
 				.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))))
@@ -312,11 +334,10 @@ class ScenarioRestControllerSecurityIntegrationTest {
 			// Prepare
 			User user = createUser("READ");
 			Scenario scenario = createScenario(null);
+			scenario.setName("changed");
 			String originalName = scenario.getName();
 			// Run
-			mockMvc.perform(
-				putScenario(scenario.setName("changed")).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user)))
-			);
+			mockMvc.perform(putScenario(scenario).header(HttpHeaders.AUTHORIZATION, bearer(createToken(user))));
 			// Check
 			assertEquals(originalName, scenarioService.findById(scenario.getId()).get().getName());
 		}

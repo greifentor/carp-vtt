@@ -1,0 +1,30 @@
+package ${PackageName};
+
+#foreach($Import in $Imports)
+import ${Import};
+#end
+import lombok.Generated;
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
+
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
+/**
+ * ${GeneratedCodeMarker}
+ *
+ * Remove this comment to suspend class from generation process.
+ */
+@Generated
+public interface ${ClassName} #if(${Class.getPropertiesWithName("implements")}) extends #foreach($Property in ${Class.getPropertiesWithName("implements")})${Property.getValue()}#if($foreach.hasNext), #end#end#end {
+
+#foreach($Attribute in $Attributes)
+	${Attribute.getTypeName()}#if (${Attribute.getTypeName()} == "boolean") is#else get#end${Attribute.getNameCamelCase()}();
+#end
+
+#foreach($Attribute in $Attributes)
+	void set${Attribute.getNameCamelCase()}(${Attribute.getTypeName()} ${Attribute.getName()});
+#end
+
+}

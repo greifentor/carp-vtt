@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa.mapper;
 
 import de.ollie.carp.vtt.restserver.core.service.model.User;
+import de.ollie.carp.vtt.restserver.core.service.model.UserImpl;
 import de.ollie.carp.vtt.restserver.persistence.jpa.dbo.UserDbo;
 import java.util.List;
 import org.mapstruct.Mapper;
@@ -20,4 +21,9 @@ public interface UserDboMapper {
 	UserDbo toDbo(User model);
 
 	List<UserDbo> toDbos(List<User> models);
+
+	@ObjectFactory
+	default User createUser() {
+		return new UserImpl();
+	}
 }

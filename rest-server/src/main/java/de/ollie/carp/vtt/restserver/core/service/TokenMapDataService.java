@@ -1,8 +1,8 @@
 package de.ollie.carp.vtt.restserver.core.service;
 
-import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
-import de.ollie.carp.vtt.core.service.model.Token;
-import de.ollie.carp.vtt.core.service.model.TokenMapData;
+import de.ollie.carp.vtt.restserver.core.service.model.BattleMapPartyScenario;
+import de.ollie.carp.vtt.restserver.core.service.model.Token;
+import de.ollie.carp.vtt.restserver.core.service.model.TokenMapData;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
@@ -33,7 +33,7 @@ public interface TokenMapDataService {
 
 	TokenMapData updateTokenMapData(TokenMapData toSave);
 
-	Optional<TokenMapData> findByTokenAndBattleMapPartyScenario(UUID token, UUID battleMapPartyScenario);
+	Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario);
 
 	List<TokenMapData> findAllByBattleMapPartyScenario(BattleMapPartyScenario battleMapPartyScenario);
 }

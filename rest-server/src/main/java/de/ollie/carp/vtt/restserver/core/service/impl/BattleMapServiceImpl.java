@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.impl;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.BattleMapService;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMap;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.BattleMapPersistencePort;
@@ -23,8 +24,8 @@ class BattleMapServiceImpl implements BattleMapService {
 	private final BattleMapPersistencePort battleMapPersistencePort;
 
 	@Override
-	public BattleMap createBattleMap(String name, byte[] image) {
-		return battleMapPersistencePort.create(name, image);
+	public BattleMap createBattleMap(byte[] imageContent, String name, UUID owner) {
+		return battleMapPersistencePort.create(imageContent, name, owner);
 	}
 
 	@Override

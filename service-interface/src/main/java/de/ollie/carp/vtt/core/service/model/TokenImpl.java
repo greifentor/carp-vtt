@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import java.util.UUID;
 import lombok.Data;
 import lombok.Generated;

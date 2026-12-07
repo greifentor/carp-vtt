@@ -34,6 +34,6 @@ public class PartyDbo {
 	private UUID owner;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "RULE_SYSTEM", nullable = true)
+	@Column(name = "RULE_SYSTEM", nullable = false)
 	private RuleSystemDbo ruleSystem;
 }

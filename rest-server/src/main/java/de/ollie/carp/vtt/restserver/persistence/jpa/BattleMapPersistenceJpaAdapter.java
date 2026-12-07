@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMap;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.BattleMapPersistencePort;
 import de.ollie.carp.vtt.restserver.persistence.jpa.mapper.BattleMapDboMapper;
@@ -19,13 +20,13 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort {
+class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort {
 
 	private final BattleMapDboMapper mapper;
 	private final BattleMapDboRepository repository;
 
 	@Override
-	public BattleMap create(String name, byte[] image) {
+	public BattleMap create(byte[] imageContent, String name, UUID owner) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -42,7 +43,7 @@ public class BattleMapPersistenceJpaAdapter implements BattleMapPersistencePort 
 
 	@Override
 	public List<BattleMap> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

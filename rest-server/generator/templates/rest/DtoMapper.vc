@@ -1,10 +1,15 @@
 package ${PackageName};
 
 import ${Properties.get("core-model-package")}.${ClassName};
+import ${Properties.get("core-model-package")}.${ClassName}Impl;
 import ${Properties.get("rest-model-package")}.${ClassName}Dto;
 import java.util.List;
 import org.mapstruct.Mapper;
+import org.mapstruct.ObjectFactory;
 
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
 /**
  * ${GeneratedCodeMarker}
  *
@@ -19,4 +24,10 @@ public interface ${ClassName}DtoMapper {
 	${ClassName}Dto toDto(${ClassName} model);
 
 	List<${ClassName}Dto> toDtos(List<${ClassName}> models);
+
+	@ObjectFactory
+    default ${ClassName} create${ClassName}() {
+        return new ${ClassName}Impl();
+    }
+
 }

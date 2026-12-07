@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.port.persistence;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMap;
 import jakarta.inject.Named;
 import java.util.List;
@@ -15,7 +16,7 @@ import lombok.Generated;
 @Generated
 @Named
 public interface BattleMapPersistencePort {
-	BattleMap create(String name, byte[] image);
+	BattleMap create(byte[] imageContent, String name, UUID owner);
 
 	void deleteById(UUID id);
 

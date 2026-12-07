@@ -3,7 +3,7 @@ package de.ollie.carp.vtt.core.service.model.event;
 import static de.ollie.baselib.util.Check.ensure;
 
 import de.ollie.carp.vtt.core.service.model.BattleMapPartyScenario;
-import de.ollie.carp.vtt.core.service.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.EqualsAndHashCode;

@@ -7,37 +7,48 @@ import ${Properties.get("core-model-package")}.${ClassName};
 import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
 #end
 #if (${Attribute.isTypeEnum()})
+#if (!(${Attribute.hasProperty("suppress-import")}))
 import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
 #end
 #end
-import ${Properties.get("core-port-persistence-package")}.${ClassName}PersistencePort;
-#if ($Class.hasPropertyWithName("rest-pushes"))
-import ${Properties.get("core-port-web-package")}.${ClassName}WebPort;
 #end
+import ${Properties.get("core-port-persistence-package")}.${ClassName}PersistencePort;
+#if ($Class.hasPropertyWithName("service-override"))
+import jakarta.inject.Inject;
+#else
 import jakarta.inject.Named;
+#end
 import java.util.List;
 import java.util.Optional;
 import lombok.Generated;
+#if (!$Class.hasPropertyWithName("service-override"))
 import lombok.RequiredArgsConstructor;
+#end
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
 
 #foreach($Import in $Imports)
 import ${Import};
 #end
 
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
 /**
  * ${GeneratedCodeMarker}
  *
  * Remove this comment to suspend class from generation process.
  */
 @Generated
+#if(!$Class.hasPropertyWithName("service-override"))
 @Named
 @RequiredArgsConstructor
-class ${ClassName}ServiceImpl implements ${ClassName}Service {
+#end
+#if($Class.hasPropertyWithName("service-override"))abstract#end class #if($Class.hasPropertyWithName("service-override"))Generated#end${ClassName}ServiceImpl implements ${ClassName}Service {
 
-	private final ${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort;
-	#if ($Class.hasPropertyWithName("rest-pushes"))
-	private final ${ClassName}WebPort ${ClassNameAsAttribute}WebPort;
-	#end
+	#if ($Class.hasPropertyWithName("service-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("service-override"))protected#else private final#end ${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort;
 
 	@Override
 	public ${ClassName} create${ClassName}(#foreach($Attribute in ${Class.getAttributesWithPropertyNotSet("id")})${Attribute.getTypeName()} ${Attribute.getName()}#if($foreach.hasNext), #end#end) {
@@ -60,6 +71,13 @@ class ${ClassName}ServiceImpl implements ${ClassName}Service {
 		return ${ClassNameAsAttribute}PersistencePort.findByIdOr${Attribute.getNameCamelCase()}Particle(namePartOrId);
 	}
 #end
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+
+	@Override
+	public List<${ClassName}> findAllBy${Attribute.getNameCamelCase()}(${Attribute.getTypeName()} ${Attribute.getName()}) {
+		return ${ClassNameAsAttribute}PersistencePort.findAllBy${Attribute.getNameCamelCase()}(${Attribute.getName()});
+	}
+#end
 
 	@Override
 	public List<${ClassName}> list${ClassName}s() {
@@ -71,16 +89,4 @@ class ${ClassName}ServiceImpl implements ${ClassName}Service {
 		return ${ClassNameAsAttribute}PersistencePort.update(toSave);
 	}
 
-	#if ($Class.hasPropertyWithName("rest-pushes"))
-	@Override
-	public $ClassName push${ClassName}($ClassName toPush) {
-		return ${ClassNameAsAttribute}WebPort.push${ClassName}(toPush);
-	}
-
-	@Override
-	public void pushDelete${ClassName}(UUID idToDelete) {
-		${ClassNameAsAttribute}WebPort.delete${ClassName}(idToDelete);
-	}
-
-	#end
 }

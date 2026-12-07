@@ -1,7 +1,9 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
-import de.ollie.carp.vtt.restserver.core.service.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.TokenPersistencePort;
 import de.ollie.carp.vtt.restserver.persistence.jpa.mapper.TokenDboMapper;
 import de.ollie.carp.vtt.restserver.persistence.jpa.repository.TokenDboRepository;
@@ -20,13 +22,13 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class TokenPersistenceJpaAdapter implements TokenPersistencePort {
+class TokenPersistenceJpaAdapter implements TokenPersistencePort {
 
 	private final TokenDboMapper mapper;
 	private final TokenDboRepository repository;
 
 	@Override
-	public Token create(String name, byte[] imageContent, UUID owner, TokenSize tokenSize) {
+	public Token create(byte[] image, String name, UUID owner, TokenSize tokenSize) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -43,7 +45,7 @@ public class TokenPersistenceJpaAdapter implements TokenPersistencePort {
 
 	@Override
 	public List<Token> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

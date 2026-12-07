@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.impl;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.PartyService;
 import de.ollie.carp.vtt.restserver.core.service.model.Party;
 import de.ollie.carp.vtt.restserver.core.service.model.RuleSystem;

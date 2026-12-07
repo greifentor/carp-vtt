@@ -1,0 +1,105 @@
+package ${PackageName};
+
+import ${Properties.get("core-model-package")}.${ClassName};
+#foreach($Attribute in $Attributes)
+#if (${Attribute.isReference()})
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#if (${Attribute.isTypeEnum()})
+#if (!(${Attribute.hasProperty("suppress-import")}))
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#end
+#end
+import ${Properties.get("core-port-persistence-package")}.${ClassName}PersistencePort;
+import ${Properties.get("jpa-mapper-package")}.${ClassName}DboMapper;
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+import ${Properties.get("jpa-mapper-package")}.${Attribute.getTypeName()}DboMapper;
+#end
+import ${Properties.get("jpa-repository-package")}.${ClassName}DboRepository;
+#if ($Class.hasPropertyWithName("persistence-override"))
+import jakarta.inject.Inject;
+#else
+import jakarta.inject.Named;
+#end
+import java.util.List;
+import java.util.Optional;
+import lombok.Generated;
+#if (!$Class.hasPropertyWithName("persistence-override"))
+import lombok.RequiredArgsConstructor;
+#end
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
+
+#foreach($Import in $Imports)
+import ${Import};
+#end
+
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
+/**
+ * ${GeneratedCodeMarker}
+ *
+ * Remove this comment to suspend class from generation process.
+ */
+@Generated
+#if(!$Class.hasPropertyWithName("persistence-override"))
+@Named
+@RequiredArgsConstructor
+#end
+#if ($Class.hasPropertyWithName("persistence-override"))abstract#end class #if($Class.hasPropertyWithName("persistence-override"))Generated#end${ClassName}PersistenceJpaAdapter implements ${ClassName}PersistencePort {
+
+	#if ($Class.hasPropertyWithName("persistence-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("persistence-override"))protected#else private final#end ${ClassName}DboMapper mapper;
+	#if ($Class.hasPropertyWithName("persistence-override"))@Inject #end
+    #if ($Class.hasPropertyWithName("persistence-override"))protected#else private final#end ${ClassName}DboRepository repository;
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+
+	private final ${Attribute.getTypeName()}DboMapper ${Attribute.getName()}DboMapper;
+#end
+
+	@Override
+	public ${ClassName} create(#foreach($Attribute in ${Class.getAttributesWithPropertyNotSet("id")})${Attribute.getTypeName()} ${Attribute.getName()}#if($foreach.hasNext), #end#end) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void deleteById(UUID id) {
+		repository.deleteById(id);
+	}
+
+	@Override
+	public Optional<${ClassName}> findById(UUID id) {
+		return repository.findById(id).map(mapper::toModel);
+	}
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findable")})
+
+	@Override
+	public Optional<${ClassName}> findByIdOr${Attribute.getNameCamelCase()}Particle(String ${Attribute.getName()}) {
+		return Optional.empty();
+	}
+#end
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+
+	@Override
+	public List<${ClassName}> findAllBy${Attribute.getNameCamelCase()}(${Attribute.getTypeName()} ${Attribute.getName()}) {
+		return mapper.toModels(repository.findAllBy${Attribute.getNameCamelCase()}(${Attribute.getName()}DboMapper.toDbo(${Attribute.getName()})));
+	}
+#end
+
+	@Override
+	public List<${ClassName}> list() {
+		return mapper.toModels(repository.findAll#if((!$Class.getPropertiesWithName("order").isEmpty()))Ordered#end());
+	}
+
+	@Override
+	public ${ClassName} update(${ClassName} toSave) {
+		return mapper.toModel(repository.save(mapper.toDbo(toSave)));
+	}
+}

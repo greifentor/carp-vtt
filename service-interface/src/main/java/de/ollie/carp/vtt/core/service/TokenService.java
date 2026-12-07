@@ -1,7 +1,7 @@
 package de.ollie.carp.vtt.core.service;
 
 import de.ollie.carp.vtt.core.service.model.Token;
-import de.ollie.carp.vtt.core.service.model.TokenSize;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

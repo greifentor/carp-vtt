@@ -70,6 +70,7 @@
 		<module>security</module>
 		<module>service</module>
 		<module>service-interface</module>
+		<module>shared-lib</module>
 		<module>swing-gui</module>
 		<module>swing-gui-starter</module>
 		<module>web-gui</module>

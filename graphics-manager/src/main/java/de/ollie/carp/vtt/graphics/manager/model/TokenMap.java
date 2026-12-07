@@ -2,7 +2,7 @@ package de.ollie.carp.vtt.graphics.manager.model;
 
 import static de.ollie.baselib.util.Check.ensure;
 
-import de.ollie.carp.vtt.core.service.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;

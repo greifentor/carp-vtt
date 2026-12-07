@@ -1,8 +1,8 @@
 package de.ollie.carp.vtt.persistence.jpa;
 
 import de.ollie.carp.vtt.core.service.model.Token;
-import de.ollie.carp.vtt.core.service.model.TokenSize;
 import de.ollie.carp.vtt.core.service.port.persistence.TokenPersistencePort;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.persistence.jpa.mapper.TokenDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.TokenDboRepository;
 import jakarta.inject.Named;

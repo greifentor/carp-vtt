@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.CoordinatesInfoProvider;
 import java.math.BigDecimal;
 import lombok.Generated;
 

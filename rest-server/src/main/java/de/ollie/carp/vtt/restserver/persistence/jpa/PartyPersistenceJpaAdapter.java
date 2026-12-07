@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.Party;
 import de.ollie.carp.vtt.restserver.core.service.model.RuleSystem;
 import de.ollie.carp.vtt.restserver.core.service.port.persistence.PartyPersistencePort;
@@ -20,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 @Generated
 @Named
 @RequiredArgsConstructor
-public class PartyPersistenceJpaAdapter implements PartyPersistencePort {
+class PartyPersistenceJpaAdapter implements PartyPersistencePort {
 
 	private final PartyDboMapper mapper;
 	private final PartyDboRepository repository;
@@ -43,7 +44,7 @@ public class PartyPersistenceJpaAdapter implements PartyPersistencePort {
 
 	@Override
 	public List<Party> list() {
-		return mapper.toModels(repository.findAll());
+		return mapper.toModels(repository.findAllOrdered());
 	}
 
 	@Override

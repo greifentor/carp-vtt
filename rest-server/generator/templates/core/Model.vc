@@ -1,0 +1,36 @@
+package ${PackageName};
+
+import lombok.Data;
+import lombok.Generated;
+#if (${Class.hasAnAttributeWithPropertyAndValue("suppress-to-string", "true")})
+import lombok.ToString.Exclude;
+#end
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
+
+#foreach($Import in $Imports)
+import ${Import};
+#end
+
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
+/**
+ * ${GeneratedCodeMarker}
+ *
+ * Remove this comment to suspend class from generation process.
+ */
+@Data
+@Generated
+public class ${ClassName}Impl implements ${ClassName} {
+
+#foreach($Attribute in $Attributes)
+	#if (${Attribute.hasPropertyWithValue("suppress-to-string", "true")})
+
+	@Exclude
+	#end
+	private ${Attribute.getTypeName()} ${Attribute.getName()}#if(${Attribute.getDefaultValue()}) = ${Attribute.getDefaultValue()}#end;
+#end
+
+}

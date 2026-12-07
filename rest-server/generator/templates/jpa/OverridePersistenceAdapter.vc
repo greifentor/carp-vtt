@@ -1,0 +1,53 @@
+package ${PackageName};
+
+import ${Properties.get("core-model-package")}.${ClassName};
+#foreach($Attribute in $Attributes)
+#if (${Attribute.isReference()})
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#if (${Attribute.isTypeEnum()})
+import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
+#end
+import ${Properties.get("core-port-persistence-package")}.${ClassName}PersistencePort;
+import ${Properties.get("jpa-mapper-package")}.${ClassName}DboMapper;
+#foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
+import ${Properties.get("jpa-mapper-package")}.${Attribute.getTypeName()}DboMapper;
+#end
+import ${Properties.get("jpa-repository-package")}.${ClassName}DboRepository;
+import jakarta.inject.Named;
+import java.util.List;
+import java.util.Optional;
+import lombok.Generated;
+import lombok.RequiredArgsConstructor;
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
+
+#foreach($Import in $Imports)
+import ${Import};
+#end
+
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
+/**
+ * ${GeneratedCodeMarker}
+ *
+ * Remove this comment to suspend class from generation process.
+ */
+@Generated
+@Named
+class ${ClassName}PersistenceJpaAdapter extends Generated${ClassName}PersistenceJpaAdapter {
+
+#foreach($Property in ${Class.getPropertiesWithName("persistence-method")})
+	@Override
+	public ${Property.getValue()} {
+		// TODO
+	}
+
+#end
+}

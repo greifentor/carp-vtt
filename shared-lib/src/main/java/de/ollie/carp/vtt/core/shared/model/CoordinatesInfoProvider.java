@@ -1,4 +1,4 @@
-package de.ollie.carp.vtt.core.service.model;
+package de.ollie.carp.vtt.core.shared.model;
 
 import java.math.BigDecimal;
 

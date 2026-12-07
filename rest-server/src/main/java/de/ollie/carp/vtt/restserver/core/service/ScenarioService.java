@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
 import java.util.List;
 import java.util.Optional;

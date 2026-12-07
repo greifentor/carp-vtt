@@ -1,17 +1,21 @@
 package ${PackageName};
 
 import ${Properties.get("core-model-package")}.${ClassName};
+import ${Properties.get("core-model-package")}.${ClassName}Impl;
 import ${Properties.get("jpa-entity-package")}.${ClassName}Dbo;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.ObjectFactory;
 
+#if ($Class.hasPropertyWithName("deprecated"))
+@Deprecated
+#end
 /**
  * ${GeneratedCodeMarker}
  *
  * Remove this comment to suspend class from generation process.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring"#if (${Class.hasAReferenceAttribute()}), uses = {#foreach ($Type in ${Class.getReferenceTypes()})${Type.getName()}DboMapper.class#if($foreach.hasNext), #end#end}#end)
 public interface ${ClassName}DboMapper {
 	${ClassName} toModel(${ClassName}Dbo dbo);
 
@@ -20,5 +24,10 @@ public interface ${ClassName}DboMapper {
 	${ClassName}Dbo toDbo(${ClassName} model);
 
 	List<${ClassName}Dbo> toDbos(List<${ClassName}> models);
+
+	@ObjectFactory
+    default ${ClassName} create${ClassName}() {
+        return new ${ClassName}Impl();
+    }
 
 }

@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.restserver.persistence.jpa.mapper;
 
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
+import de.ollie.carp.vtt.restserver.core.service.model.ScenarioImpl;
 import de.ollie.carp.vtt.restserver.persistence.jpa.dbo.ScenarioDbo;
 import java.util.List;
 import org.mapstruct.Mapper;
@@ -20,4 +21,9 @@ public interface ScenarioDboMapper {
 	ScenarioDbo toDbo(Scenario model);
 
 	List<ScenarioDbo> toDbos(List<Scenario> models);
+
+	@ObjectFactory
+	default Scenario createScenario() {
+		return new ScenarioImpl();
+	}
 }

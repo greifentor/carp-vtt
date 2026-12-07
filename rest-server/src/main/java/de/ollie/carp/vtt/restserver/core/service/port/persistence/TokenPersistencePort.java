@@ -1,7 +1,9 @@
 package de.ollie.carp.vtt.restserver.core.service.port.persistence;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
-import de.ollie.carp.vtt.restserver.core.service.model.TokenSize;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +18,7 @@ import lombok.Generated;
 @Generated
 @Named
 public interface TokenPersistencePort {
-	Token create(String name, byte[] imageContent, UUID owner, TokenSize tokenSize);
+	Token create(byte[] image, String name, UUID owner, TokenSize tokenSize);
 
 	void deleteById(UUID id);
 

@@ -1,9 +1,11 @@
 package de.ollie.carp.vtt.restserver.rest.mapper;
 
 import de.ollie.carp.vtt.restserver.core.service.model.Scenario;
+import de.ollie.carp.vtt.restserver.core.service.model.ScenarioImpl;
 import de.ollie.carp.vtt.restserver.rest.model.ScenarioDto;
 import java.util.List;
 import org.mapstruct.Mapper;
+import org.mapstruct.ObjectFactory;
 
 /**
  * GENERATED CODE - DO NOT TOUCH
@@ -19,4 +21,9 @@ public interface ScenarioDtoMapper {
 	ScenarioDto toDto(Scenario model);
 
 	List<ScenarioDto> toDtos(List<Scenario> models);
+
+	@ObjectFactory
+	default Scenario createScenario() {
+		return new ScenarioImpl();
+	}
 }
