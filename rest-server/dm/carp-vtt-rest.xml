@@ -29,7 +29,7 @@
     <ComplexIndices />
     <DataSources>
         <Import dbName="IMPORT" description="no description" domains="false" driver="IMPORT" name="unknown" references="false" user="usr" />
-        <DatabaseConnection dbExecMode="MYSQL" driver="org.mariadb.jdbc.Driver" name="CARP-VTT (Test)" quote="" setDomains="false" setNotNull="false" setReferences="false" url="jdbc:mariadb://localhost:3306/carpvtttest" userName="carpvtttest" />
+        <DatabaseConnection dbExecMode="MYSQL" driver="org.mariadb.jdbc.Driver" name="CARP-VTT REST" quote="" setDomains="true" setNotNull="false" setReferences="false" url="jdbc:mariadb://localhost:3306/carpvttws" userName="carpvttws" />
     </DataSources>
     <Domains>
         <Domain comment="" dataType="-5" decimalPlace="-1" history="" initialValue="NULL" length="-1" name="Bigint" parameters="" type="bigint" />
@@ -50,7 +50,7 @@
         <Domain comment="" dataType="12" decimalPlace="-1" history="" initialValue="NULL" length="35" name="Varchar35" parameters="" type="varchar(35)" />
     </Domains>
     <Options>
-        <Option name="SCHEMA_NAME" parameter="carpvtttest" />
+        <Option name="SCHEMA_NAME" parameter="carpvttws" />
     </Options>
     <Parameters additionalDiagramInfo="" additionalSQLScriptListener="" applicationName="" author="" basePackageName="" codeBasePath="" codeFactoryClassName="" comment="" dbVersionColumnDescriptionName="" dbVersionColumnVersionName="" dbVersionTableName="" deprecatedTablesHidden="false" disableTechnicalFields="false" disableTransientFields="false" domainShowMode="ALL" fontSizeDiagramHeadlines="24" fontSizeDiagramSubtitles="12" fontSizeTableContents="12" history="" markUpRequiredFieldNames="true" modelCheckerScript="" name="CARP-VTT" owner="" relationColorExternalTables="hellgrau" relationColorRegular="schwarz" schemeName="" scriptAfterWrite="" showReferencedColumns="true" uscheptiClassName="" version="1" versionComment="" versionDate="27.05.2026" />
     <Sequences />

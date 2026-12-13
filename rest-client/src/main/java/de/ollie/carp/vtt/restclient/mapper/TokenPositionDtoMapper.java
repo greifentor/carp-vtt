@@ -2,28 +2,26 @@ package de.ollie.carp.vtt.restclient.mapper;
 
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionRemoveEvent;
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionUpdateEvent;
-import de.ollie.carp.vtt.restclient.model.TokenPositionDto;
+import de.ollie.carp.vtt.restclient.model.TokenMapDataDto;
 import jakarta.inject.Named;
 
 @Named
 public class TokenPositionDtoMapper {
 
-	public TokenPositionDto map(TokenPositionUpdateEvent tokenPositionUpdateEvent) {
-		TokenPositionDto dto = new TokenPositionDto();
+	public TokenMapDataDto map(TokenPositionUpdateEvent tokenPositionUpdateEvent) {
+		TokenMapDataDto dto = new TokenMapDataDto();
 		dto.setId(tokenPositionUpdateEvent.getEventId());
-		dto.setBattleMapId(tokenPositionUpdateEvent.getBattleMapId());
+		dto.setBattleMapPartyScenarioId(tokenPositionUpdateEvent.getBattleMapPartyScenarioId());
 		dto.setCounter(tokenPositionUpdateEvent.getCounter());
-		dto.setCoordinateX(tokenPositionUpdateEvent.getFieldX().intValue());
-		dto.setCoordinateY(tokenPositionUpdateEvent.getFieldY().intValue());
-		dto.setPartyId(tokenPositionUpdateEvent.getPartyId());
-		dto.setScenarioId(tokenPositionUpdateEvent.getScenarioId());
+		dto.setFieldX(tokenPositionUpdateEvent.getFieldX());
+		dto.setFieldY(tokenPositionUpdateEvent.getFieldY());
 		dto.setSelected(tokenPositionUpdateEvent.isSelected());
 		dto.setTokenId(tokenPositionUpdateEvent.getTokenId());
 		return dto;
 	}
 
-	public TokenPositionDto map(TokenPositionRemoveEvent tokenPositionRemoveEvent) {
-		TokenPositionDto dto = new TokenPositionDto();
+	public TokenMapDataDto map(TokenPositionRemoveEvent tokenPositionRemoveEvent) {
+		TokenMapDataDto dto = new TokenMapDataDto();
 		dto.setId(tokenPositionRemoveEvent.getId());
 		return dto;
 	}

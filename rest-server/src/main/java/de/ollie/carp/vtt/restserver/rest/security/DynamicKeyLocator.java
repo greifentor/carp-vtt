@@ -18,7 +18,7 @@ public class DynamicKeyLocator extends LocatorAdapter<Key> {
 	public Key locate(ProtectedHeader header) {
 		try {
 			String uid = (String) header.get("uid");
-			String secret = userService.loadSecretByUid(UUID.fromString(uid.trim()));
+			String secret = userService.getSecretById(UUID.fromString(uid.trim()));
 			return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
 		} catch (Exception e) {
 			e.printStackTrace();

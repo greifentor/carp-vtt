@@ -360,14 +360,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TokenPositionDto'
+              $ref: '#/components/schemas/TokenMapDataDto'
       responses:
         '200':
           description: Token Position updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TokenPositionDto'
+                $ref: '#/components/schemas/TokenMapDataDto'
         '400':
           description: Invalid request
           content:
@@ -580,16 +580,14 @@ components:
         - LARGE
         - HUGE
         - GARGANTUAN
-    TokenPositionDto:
+    TokenMapDataDto:
       type: object
       required:
         - id
-        - battleMapId
-        - partyId
-        - scenarioId
+        - battleMapPartyScenarioId
         - tokenId
-        - coordinateX
-        - coordinateY
+        - fieldX
+        - fieldY
         - counter
         - selected
       properties:
@@ -597,15 +595,7 @@ components:
           type: string
           format: uuid
           example: "123e4567-e89b-12d3-a456-426614174000"
-        battleMapId:
-          type: string
-          format: uuid
-          example: "123e4567-e89b-12d3-a456-426614174000"
-        partyId:
-          type: string
-          format: uuid
-          example: "123e4567-e89b-12d3-a456-426614174000"
-        scenarioId:
+        battleMapPartyScenarioId:
           type: string
           format: uuid
           example: "123e4567-e89b-12d3-a456-426614174000"
@@ -613,14 +603,14 @@ components:
           type: string
           format: uuid
           example: "123e4567-e89b-12d3-a456-426614174000"
-        coordinateX:
-          type: integer
-          format: int32
-          example: 4711
-        coordinateY:
-          type: integer
-          format: int32
-          example: 1701
+        fieldX:
+          type: number
+          format: decimal
+          example: 47.11
+        fieldY:
+          type: number
+          format: decimal
+          example: 17.01
         counter:
           type: integer
           format: int32

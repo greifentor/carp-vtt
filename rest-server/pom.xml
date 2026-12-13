@@ -237,6 +237,7 @@
 v								<skipDefaultInterface>true</skipDefaultInterface>
 								<useJakartaEe>true</useJakartaEe>
 								<useTags>true</useTags>
+								<booleanGetterPrefix>is</booleanGetterPrefix>
 							</configOptions>
 						</configuration>
 					</execution>

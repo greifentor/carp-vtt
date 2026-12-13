@@ -6,7 +6,7 @@ import de.ollie.carp.vtt.core.service.model.event.TokenPositionUpdateEvent;
 import de.ollie.carp.vtt.restclient.api.TokenPositionApi;
 import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
 import de.ollie.carp.vtt.restclient.mapper.TokenPositionDtoMapper;
-import de.ollie.carp.vtt.restclient.model.TokenPositionDto;
+import de.ollie.carp.vtt.restclient.model.TokenMapDataDto;
 import jakarta.inject.Named;
 import lombok.RequiredArgsConstructor;
 
@@ -35,7 +35,7 @@ public class TokenPositionClient {
 		client.setBasePath(restClientConfiguration.getBaseUrl());
 		client.setBearerToken(bearerTokenGenerator.create());
 		TokenPositionApi api = new TokenPositionApi(client);
-		TokenPositionDto dto = tokenPositionDtoMapper.map(tokenPositionUpdateEvent);
+		TokenMapDataDto dto = tokenPositionDtoMapper.map(tokenPositionUpdateEvent);
 		try {
 			api.updateTokenPosition(dto);
 		} catch (ApiException ae) {

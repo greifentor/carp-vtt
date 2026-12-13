@@ -1,78 +1,20 @@
 <?xml version="1.1" encoding="UTF-8" standalone="no"?>
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd">
-    <changeSet author="dm-comp" id="Added-Table-BATTLE_MAP" runInTransaction="true" runOnChange="true">
-        <createTable tableName="BATTLE_MAP">
-            <column name="IMAGE" type="LONGVARBINARY">
-                <constraints nullable="false"/>
-            </column>
-            <column name="ID" type="VARCHAR(40)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="NAME" type="VARCHAR(100)">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-        <addPrimaryKey columnNames="ID" tableName="BATTLE_MAP"/>
-    </changeSet>
-    <changeSet author="dm-comp" id="Added-Table-TOKEN" runInTransaction="true" runOnChange="true">
-        <createTable tableName="TOKEN">
-            <column name="IMAGE" type="LONGVARBINARY">
-                <constraints nullable="false"/>
-            </column>
-            <column name="ID" type="VARCHAR(40)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="NAME" type="VARCHAR(100)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="TOKEN_SIZE" type="VARCHAR(100)">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-        <addPrimaryKey columnNames="ID" tableName="TOKEN"/>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-Table-TOKEN_POSITION" objectQuotingStrategy="LEGACY" runOnChange="true">
-        <createTable tableName="TOKEN_POSITION">
+    <changeSet author="dm-comp" id="Intial" runInTransaction="true">
+        <createTable tableName="DND_TOKEN_DATA">
             <column name="ID" type="UUID">
-                <constraints primaryKey="true" nullable="false"/>
-            </column>
-            <column name="BATTLE_MAP_ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
-            <column name="TOKEN_ID" type="UUID">
-                <constraints nullable="false"/>
-            </column>
-            <column name="PARTY_ID" type="UUID">
-                <constraints nullable="false"/>
-            </column>
-            <column name="SCENARIO_ID" type="UUID">
-                <constraints nullable="false"/>
-            </column>
-            <column name="COORDINATE_X" type="NUMERIC(6,2)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="COORDINATE_Y" type="NUMERIC(6,2)">
+            <column name="MAX_HIT_POINTS" type="INTEGER">
                 <constraints nullable="false"/>
             </column>
         </createTable>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-Selected-Column-To-TOKEN_POSITION" runOnChange="true">
-        <addColumn tableName="TOKEN_POSITION">
-            <column name="SELECTED" type="BOOLEAN">
-                <constraints nullable="false"/>
-            </column>
-        </addColumn>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-COUNTER-Column-To-TOKEN_POSITION" runOnChange="true">
-        <addColumn tableName="TOKEN_POSITION">
-            <column name="COUNTER" type="INT" defaultValue="1">
-                <constraints nullable="false"/>
-            </column>
-        </addColumn>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-Tables-PARTY-and-DND_DATA" runOnChange="true">
+        <addPrimaryKey columnNames="ID" tableName="DND_TOKEN_DATA"/>
         <createTable tableName="PARTY">
-            <column name="RULE_SYSTEM" type="VARCHAR(20)">
+            <column name="OWNER" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RULE_SYSTEM" type="VARCHAR(30)">
                 <constraints nullable="false"/>
             </column>
             <column name="ID" type="UUID">
@@ -83,30 +25,38 @@
             </column>
         </createTable>
         <addPrimaryKey columnNames="ID" tableName="PARTY"/>
-        <createTable tableName="DND_DATA">
-            <column name="CURRENT_HIT_POINTS" type="INTEGER">
+        <createTable tableName="BATTLE_MAP">
+            <column name="OWNER" type="UUID"/>
+            <column name="IMAGE_CONTENT" type="BIGINT"/>
+            <column name="ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="ID" tableName="BATTLE_MAP"/>
+        <createTable tableName="BATTLE_MAP_PARTY_SCENARIO">
+            <column name="BATTLE_MAP_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="OWNER" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SCENARIO_ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
             <column name="ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
-            <column name="MAX_HIT_POINTS" type="INTEGER">
+            <column name="PARTY_ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addPrimaryKey columnNames="ID" tableName="DND_DATA"/>
-        <addColumn tableName="TOKEN_POSITION">
-            <column name="DND_DATA_ID" type="BIGINT"/>
-        </addColumn>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-Table-SCENARIO" runOnChange="true">
-        <preConditions onFail="MARK_RAN">
-            <not>
-                <tableExists tableName="SCENARIO"/>
-            </not>
-        </preConditions>
+        <addPrimaryKey columnNames="ID" tableName="BATTLE_MAP_PARTY_SCENARIO"/>
         <createTable tableName="SCENARIO">
-            <column name="ID" type="VARCHAR(40)">
+            <column name="OWNER" type="UUID"/>
+            <column name="ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
             <column name="NAME" type="VARCHAR(100)">
@@ -114,37 +64,84 @@
             </column>
         </createTable>
         <addPrimaryKey columnNames="ID" tableName="SCENARIO"/>
-    </changeSet>
-        <changeSet author="dm-comp" id="Add-Table-USER-Add-Column-OWNER-to-Table-SCENARIO" runInTransaction="true">
+        <createTable tableName="TOKEN_MAP_DATA">
+            <column name="FIELD_Y" type="DECIMAL(6, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FIELD_X" type="DECIMAL(6, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BATTLE_MAP_PARTY_SCENARIO" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TOKEN" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="COUNTER" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="ID" tableName="TOKEN_MAP_DATA"/>
         <createTable tableName="USER">
+            <column name="RIGHTS" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
             <column name="ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
             <column name="KEY" type="VARCHAR(255)">
                 <constraints nullable="false"/>
             </column>
-            <column name="RIGHTS" type="VARCHAR(255)">
+        </createTable>
+        <addPrimaryKey columnNames="ID" tableName="USER"/>
+        <createTable tableName="DND_TOKEN_MAP_DATA">
+            <column name="TEMPORARY_HIT_POINTS" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DEATH_SAVING_THROWS_SUCCESS" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CURRENT_HIT_POINTS" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DEATH_SAVING_THROWS_FAIL" type="INTEGER">
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addPrimaryKey columnNames="ID" tableName="USER"/>
-        <addColumn tableName="SCENARIO">
+        <addPrimaryKey columnNames="ID" tableName="DND_TOKEN_MAP_DATA"/>
+        <createTable tableName="TOKEN">
             <column name="OWNER" type="UUID"/>
-        </addColumn>
-    </changeSet>
-    <changeSet author="dm-comp" id="Change-Type-of-ID-Columns-to-UUID">
-        <modifyDataType tableName="BATTLE_MAP" columnName="ID" newDataType="UUID"/>
-        <modifyDataType tableName="SCENARIO" columnName="ID" newDataType="UUID"/>
-        <modifyDataType tableName="TOKEN" columnName="ID" newDataType="UUID"/>
-    </changeSet>
-        <changeSet author="dm-comp" id="Add-Column-OWNER-to-Table-PARTY" runInTransaction="true">
-        <addColumn tableName="PARTY">
-            <column name="OWNER" type="UUID"/>
-        </addColumn>
-    </changeSet>
-    <changeSet author="dm-comp" id="Add-Column-TOKEN-to-Table-PARTY" runInTransaction="true" runOnChange="true">
-        <addColumn tableName="TOKEN">
-            <column name="OWNER" type="UUID"/>
-        </addColumn>
+            <column name="IMAGE" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TOKEN_SIZE" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey columnNames="ID" tableName="TOKEN"/>
+        <addForeignKeyConstraint baseColumnNames="ID" baseTableName="DND_TOKEN_DATA" constraintName="FK_DND_TOKEN_DATA_ID_TO_TOKEN" referencedColumnNames="ID" referencedTableName="TOKEN"/>
+        <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="PARTY" constraintName="FK_PARTY_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
+        <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="BATTLE_MAP" constraintName="FK_BATTLE_MAP_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
+        <addForeignKeyConstraint baseColumnNames="BATTLE_MAP_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_BATTLE_MAP_ID_TO_BATTLE_MAP" referencedColumnNames="ID" referencedTableName="BATTLE_MAP"/>
+        <addForeignKeyConstraint baseColumnNames="SCENARIO_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_SCENARIO_ID_TO_SCENARIO" referencedColumnNames="ID" referencedTableName="SCENARIO"/>
+        <addForeignKeyConstraint baseColumnNames="PARTY_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_PARTY_ID_TO_PARTY" referencedColumnNames="ID" referencedTableName="PARTY"/>
+        <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
+        <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="SCENARIO" constraintName="FK_SCENARIO_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
+        <addForeignKeyConstraint baseColumnNames="BATTLE_MAP_PARTY_SCENARIO" baseTableName="TOKEN_MAP_DATA" constraintName="FK_TOKEN_MAP_DATA_BATTLE_MAP_PARTY_SCENARIO_TO_BATTLE_MAP_PARTY_" referencedColumnNames="ID" referencedTableName="BATTLE_MAP_PARTY_SCENARIO"/>
+        <addForeignKeyConstraint baseColumnNames="TOKEN" baseTableName="TOKEN_MAP_DATA" constraintName="FK_TOKEN_MAP_DATA_TOKEN_TO_TOKEN" referencedColumnNames="ID" referencedTableName="TOKEN"/>
+        <addForeignKeyConstraint baseColumnNames="ID" baseTableName="DND_TOKEN_MAP_DATA" constraintName="FK_DND_TOKEN_MAP_DATA_ID_TO_TOKEN_MAP_DATA" referencedColumnNames="ID" referencedTableName="TOKEN_MAP_DATA"/>
+        <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="TOKEN" constraintName="FK_TOKEN_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
     </changeSet>
 </databaseChangeLog>

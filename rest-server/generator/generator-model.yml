@@ -335,8 +335,6 @@ classes:
         value: Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario)
       - name: service-override
         value: true
-      - name: suppress-rest-controller
-        value: true
     attributes:
       - name: battleMapPartyScenario
         reference: true
@@ -407,6 +405,18 @@ classes:
               value: java.util.UUID
   - name: User
     properties:
+      - name: persistence-override
+        value: true
+      - name: repository-override
+        value: true
+      - name: service-override
+        value: true
+      - name: persistence-method
+        value: String getSecretById(UUID userId)
+      - name: repository-method
+        value: String getSecretById(UUID userId)
+      - name: service-method
+        value: String getSecretById(UUID userId)
       - name: suppress-rest-controller
         value: true
     attributes:
