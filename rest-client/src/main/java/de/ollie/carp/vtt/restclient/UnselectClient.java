@@ -14,13 +14,13 @@ public class UnselectClient {
 	private final BearerTokenGenerator bearerTokenGenerator;
 	private final RestClientConfiguration restClientConfiguration;
 
-	public void unselect(UUID battleMapId, UUID partyId, UUID scenarioId) {
+	public void unselect(UUID battleMapPartyScenarioId) {
 		ApiClient client = new ApiClient();
 		client.setBasePath(restClientConfiguration.getBaseUrl());
 		client.setBearerToken(bearerTokenGenerator.create());
 		UnselectApi api = new UnselectApi(client);
 		try {
-			api.unselect(battleMapId, partyId, scenarioId);
+			api.unselect(battleMapPartyScenarioId);
 		} catch (ApiException ae) {
 			throw new UploadException("unselect error: " + ae.getMessage());
 		}

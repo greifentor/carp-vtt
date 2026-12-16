@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service;
 
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;
 import de.ollie.carp.vtt.restserver.core.service.model.TokenMapData;
@@ -34,6 +35,8 @@ public interface TokenMapDataService {
 	TokenMapData updateTokenMapData(TokenMapData toSave);
 
 	Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario);
+
+	TokenMapData getSelectedToken(BattleMapPartyScenario battleMapPartyScenario);
 
 	List<TokenMapData> findAllByBattleMapPartyScenario(BattleMapPartyScenario battleMapPartyScenario);
 }

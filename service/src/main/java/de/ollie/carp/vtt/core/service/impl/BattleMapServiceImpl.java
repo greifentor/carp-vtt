@@ -4,6 +4,7 @@ import de.ollie.carp.vtt.core.service.BattleMapService;
 import de.ollie.carp.vtt.core.service.model.BattleMap;
 import de.ollie.carp.vtt.core.service.port.persistence.BattleMapPersistencePort;
 import de.ollie.carp.vtt.core.service.port.web.BattleMapWebPort;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;

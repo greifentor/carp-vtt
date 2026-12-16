@@ -4,6 +4,8 @@ import de.ollie.carp.vtt.core.service.TokenService;
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.port.persistence.TokenPersistencePort;
 import de.ollie.carp.vtt.core.service.port.web.TokenWebPort;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import jakarta.inject.Named;
 import java.util.List;

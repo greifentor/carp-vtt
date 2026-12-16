@@ -5,7 +5,9 @@ import lombok.Generated;
 #if (${Class.hasAnAttributeWithPropertyAndValue("suppress-to-string", "true")})
 import lombok.ToString.Exclude;
 #end
-
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end 
 #foreach($Import in $Imports)
 import ${Import};
 #end

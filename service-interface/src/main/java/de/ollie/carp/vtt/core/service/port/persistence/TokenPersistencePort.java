@@ -1,6 +1,8 @@
 package de.ollie.carp.vtt.core.service.port.persistence;
 
 import de.ollie.carp.vtt.core.service.model.Token;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import jakarta.inject.Named;
 import java.util.List;

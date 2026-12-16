@@ -2,6 +2,7 @@ package de.ollie.carp.vtt.persistence.jpa;
 
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.core.service.port.persistence.ScenarioPersistencePort;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.persistence.jpa.mapper.ScenarioDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.ScenarioDboRepository;
 import jakarta.inject.Named;

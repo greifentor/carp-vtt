@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.core.service.port.persistence;
 
 import de.ollie.carp.vtt.core.service.model.Scenario;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;

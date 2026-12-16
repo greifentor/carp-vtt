@@ -43,8 +43,8 @@ public class TokenPositionWebAdapter implements TokenPositionWebPort {
 	}
 
 	@Override
-	public void unselect(UUID battleMapId, UUID partyId, UUID scenarioId) {
-		unselectClient.unselect(battleMapId, partyId, scenarioId);
+	public void unselect(UUID battleMapPartyScenarioId) {
+		unselectClient.unselect(battleMapPartyScenarioId);
 	}
 
 	@Override

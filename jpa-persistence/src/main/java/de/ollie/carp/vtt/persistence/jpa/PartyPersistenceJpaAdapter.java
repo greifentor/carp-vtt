@@ -3,6 +3,7 @@ package de.ollie.carp.vtt.persistence.jpa;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.RuleSystem;
 import de.ollie.carp.vtt.core.service.port.persistence.PartyPersistencePort;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.persistence.jpa.mapper.PartyDboMapper;
 import de.ollie.carp.vtt.persistence.jpa.repository.PartyDboRepository;
 import jakarta.inject.Named;

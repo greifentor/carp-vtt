@@ -1,5 +1,7 @@
 package de.ollie.carp.vtt.core.service.model;
 
+import de.ollie.carp.vtt.core.service.model.TokenMapData;
+import java.util.Optional;
 import java.util.UUID;
 import lombok.Generated;
 

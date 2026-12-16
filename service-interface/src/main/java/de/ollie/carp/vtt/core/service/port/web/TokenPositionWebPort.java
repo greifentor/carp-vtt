@@ -18,5 +18,5 @@ public interface TokenPositionWebPort {
 
 	void synchronizeTokenUpdates(SynchronizationObserver observer);
 
-	void unselect(UUID battleMapId, UUID partyId, UUID scenarioId);
+	void unselect(UUID battleMapPartyScenarioId);
 }

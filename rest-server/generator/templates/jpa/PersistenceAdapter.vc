@@ -60,7 +60,8 @@ import ${Import};
     #if ($Class.hasPropertyWithName("persistence-override"))protected#else private final#end ${ClassName}DboRepository repository;
 #foreach($Attribute in ${Class.getAttributesWithPropertySet("findAllBy")})
 
-	private final ${Attribute.getTypeName()}DboMapper ${Attribute.getName()}DboMapper;
+	#if ($Class.hasPropertyWithName("persistence-override"))@Inject #end
+	private #if ($Class.hasPropertyWithName("persistence-override"))#else final #end${Attribute.getTypeName()}DboMapper ${Attribute.getName()}DboMapper;
 #end
 
 	@Override

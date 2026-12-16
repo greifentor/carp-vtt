@@ -1,6 +1,7 @@
 package de.ollie.carp.vtt.core.service;
 
 import de.ollie.carp.vtt.core.service.model.BattleMap;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

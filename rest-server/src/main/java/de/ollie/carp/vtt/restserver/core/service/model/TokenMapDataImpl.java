@@ -1,17 +1,11 @@
 package de.ollie.carp.vtt.restserver.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.Data;
-import lombok.Generated;
 
-/**
- * GENERATED CODE - DO NOT TOUCH
- *
- * Remove this comment to suspend class from generation process.
- */
 @Data
-@Generated
 public class TokenMapDataImpl implements TokenMapData {
 
 	private BattleMapPartyScenario battleMapPartyScenario;
@@ -21,4 +15,19 @@ public class TokenMapDataImpl implements TokenMapData {
 	private BigDecimal fieldY;
 	private boolean selected;
 	private UUID id;
+
+	@Override
+	public byte[] getImage() {
+		return token.getImage();
+	}
+
+	@Override
+	public String getName() {
+		return token.getName();
+	}
+
+	@Override
+	public TokenSize getTokenSize() {
+		return token.getTokenSize();
+	}
 }

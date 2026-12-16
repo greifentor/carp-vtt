@@ -240,10 +240,6 @@ public class BattleMapJInternalFrame extends JInternalFrame implements ActionLis
 	}
 
 	private void unselectSelectedToken() {
-		tokenPositionWebPort.unselect(
-			battleMapPartyScenario.getBattleMap().getId(),
-			battleMapPartyScenario.getParty().getId(),
-			battleMapPartyScenario.getScenario().getId()
-		);
+		tokenPositionWebPort.unselect(battleMapPartyScenario.getId());
 	}
 }

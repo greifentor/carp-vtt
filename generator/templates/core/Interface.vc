@@ -1,5 +1,8 @@
 package ${PackageName};
 
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end 
 #foreach($Import in $Imports)
 import ${Import};
 #end

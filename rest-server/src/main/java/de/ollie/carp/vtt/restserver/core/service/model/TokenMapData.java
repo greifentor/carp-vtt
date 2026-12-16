@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import java.math.BigDecimal;
 import java.util.UUID;
 import lombok.Generated;
@@ -10,7 +11,7 @@ import lombok.Generated;
  * Remove this comment to suspend class from generation process.
  */
 @Generated
-public interface TokenMapData {
+public interface TokenMapData extends TokenInfoProvider {
 	BattleMapPartyScenario getBattleMapPartyScenario();
 	Token getToken();
 	int getCounter();

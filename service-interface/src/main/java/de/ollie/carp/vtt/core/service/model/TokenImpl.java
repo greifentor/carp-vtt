@@ -1,5 +1,7 @@
 package de.ollie.carp.vtt.core.service.model;
 
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import java.util.UUID;
 import lombok.Data;

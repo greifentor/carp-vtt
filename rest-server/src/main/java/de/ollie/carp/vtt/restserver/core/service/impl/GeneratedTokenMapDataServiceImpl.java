@@ -1,5 +1,6 @@
 package de.ollie.carp.vtt.restserver.core.service.impl;
 
+import de.ollie.carp.vtt.core.shared.model.TokenInfoProvider;
 import de.ollie.carp.vtt.restserver.core.service.TokenMapDataService;
 import de.ollie.carp.vtt.restserver.core.service.model.BattleMapPartyScenario;
 import de.ollie.carp.vtt.restserver.core.service.model.Token;

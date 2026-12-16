@@ -63,6 +63,8 @@ classes:
         value: java.util.Optional
       - name: service-method
         value: Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario)
+      - name: service-method
+        value: BattleMapPartyScenario getByBattleMapAndPartyAndScenarioOrThrowException(UUID battleMapPartyScenarioId);
       - name: import
         value: de.ollie.carp.vtt.restserver.core.service.model.TokenMapData
       - name: service-override
@@ -331,8 +333,14 @@ classes:
               value: true
   - name: TokenMapData
     properties:
+      - name: implements
+        value: TokenInfoProvider
+      - name: import
+        value: de.ollie.carp.vtt.core.shared.model.TokenInfoProvider
       - name: service-method
         value: Optional<TokenMapData> findByTokenAndBattleMapAndPartyAndScenario(UUID token, UUID battleMapPartyScenario)
+      - name: service-method
+        value: TokenMapData getSelectedToken(BattleMapPartyScenario battleMapPartyScenario)
       - name: service-override
         value: true
     attributes:

@@ -66,26 +66,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorDto'
-  /api/v1/images/scenarios/{scenarioId}/parties/{partyId}/battlemaps/{battleMapId}:
+  /api/v1/images/{battleMapPartyScenarioId}:
     get:
       tags:
         - Image
       summary: Download the current battle map for the passed party, scenario and battle map.
       operationId: getBattleMapRendered
       parameters:
-        - name: battleMapId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: partyId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: scenarioId
+        - name: battleMapPartyScenarioId
           in: path
           required: true
           schema:
@@ -380,26 +368,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorDto'
-  /api/v1/unselect/scenario/{scenarioId}/parties/{partyId}/battlemaps/{battleMapId}:
+  /api/v1/unselect/{battleMapPartyScenarioId}:
     put:
       tags:
         - Unselect
       summary: Unselects the token for scenario, party and battle map.
       operationId: unselect
       parameters:
-        - name: battleMapId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: partyId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-        - name: scenarioId
+        - name: battleMapPartyScenarioId
           in: path
           required: true
           schema:

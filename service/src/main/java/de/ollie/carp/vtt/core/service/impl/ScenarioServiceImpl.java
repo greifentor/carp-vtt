@@ -4,6 +4,7 @@ import de.ollie.carp.vtt.core.service.ScenarioService;
 import de.ollie.carp.vtt.core.service.model.Scenario;
 import de.ollie.carp.vtt.core.service.port.persistence.ScenarioPersistencePort;
 import de.ollie.carp.vtt.core.service.port.web.ScenarioWebPort;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;

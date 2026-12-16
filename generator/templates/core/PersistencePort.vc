@@ -2,10 +2,12 @@ package ${PackageName};
 
 import ${Properties.get("core-model-package")}.${ClassName};
 #foreach($Attribute in $Attributes)
-#if (${Attribute.isReference()})
+#if (${Attribute.hasProperty("suppress-import")})
+#elseif (${Attribute.isReference()})
 import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
 #end
-#if (${Attribute.isTypeEnum()})
+#if (${Attribute.hasProperty("suppress-import")})
+#elseif (${Attribute.isTypeEnum()})
 import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
 #end
 #end

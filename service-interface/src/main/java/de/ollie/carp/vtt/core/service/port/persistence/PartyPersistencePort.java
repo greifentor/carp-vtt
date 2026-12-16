@@ -2,6 +2,7 @@ package de.ollie.carp.vtt.core.service.port.persistence;
 
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.RuleSystem;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.Optional;
