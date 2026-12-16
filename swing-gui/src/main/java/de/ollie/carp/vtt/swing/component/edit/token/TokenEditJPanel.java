@@ -5,17 +5,15 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 
 import de.ollie.carp.vtt.core.service.model.Token;
 import de.ollie.carp.vtt.core.service.model.TokenImpl;
-import de.ollie.carp.vtt.core.service.model.TokenSize;
+import de.ollie.carp.vtt.core.shared.model.TokenSize;
 import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.FileUploadField;
 import de.ollie.carp.vtt.swing.component.ItemProvider;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditPanel;
 import java.awt.GridLayout;
 import java.util.Map;
-import java.util.UUID;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import lombok.Generated;
