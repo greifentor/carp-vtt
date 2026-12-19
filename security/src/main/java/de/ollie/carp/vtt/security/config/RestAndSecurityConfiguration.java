@@ -1,4 +1,4 @@
-package de.ollie.carp.vtt.restclient.config;
+package de.ollie.carp.vtt.security.config;
 
 import java.util.UUID;
 import lombok.Getter;
@@ -7,12 +7,12 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @Getter
-public class RestClientConfiguration {
+public class RestAndSecurityConfiguration {
 
 	@Value("${rest.client.base.url}")
 	private String baseUrl;
 
-	@Value("${rest.communication.validity.offset:3}")
+	@Value("${communication.validity.offset:3}")
 	private int communicationValidityOffset;
 
 	@Value("${user.id}")

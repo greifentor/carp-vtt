@@ -4,6 +4,7 @@ import de.ollie.carp.vtt.restserver.core.service.model.Party;
 import de.ollie.carp.vtt.restserver.rest.api.PartyApi;
 import de.ollie.carp.vtt.restserver.rest.mapper.PartyDtoMapper;
 import de.ollie.carp.vtt.restserver.rest.model.PartyDto;
+import de.ollie.carp.vtt.security.annotation.WithRights;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,6 +26,7 @@ public class PartyRestController implements PartyApi {
 	private final de.ollie.carp.vtt.restserver.core.service.PartyService service;
 
 	@Override
+	@WithRights({ "MANAGE_PRIVATE", "MANAGE_PUBLIC" })
 	public ResponseEntity<PartyDto> updateParty(PartyDto dto) {
 		checkRights(dto.getOwner());
 		service.findById(dto.getId()).ifPresent(persisted -> checkRights(persisted.getOwner()));
@@ -34,6 +36,7 @@ public class PartyRestController implements PartyApi {
 	}
 
 	@Override
+	@WithRights({ "MANAGE_PRIVATE", "MANAGE_PUBLIC" })
 	public ResponseEntity<Void> removeParty(UUID idtoDelete) {
 		Party toDelete = service
 			.findById(idtoDelete)

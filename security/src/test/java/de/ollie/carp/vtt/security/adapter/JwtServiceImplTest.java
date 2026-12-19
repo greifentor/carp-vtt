@@ -1,8 +1,9 @@
-package de.ollie.carp.vtt.restclient.adapter.security;
+package de.ollie.carp.vtt.security.adapter;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.ollie.carp.vtt.security.adapter.JwtServiceImpl;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -41,7 +42,6 @@ class JwtServiceImplTest {
 		// Prepare
 		UUID userId = UUID.randomUUID();
 		String token = jwtService.generateToken(userId, 10, "mein-super-geheimer-und-langer-key-der-64-byte-haben-muss");
-		System.out.println(token);
 		// Run
 		String payloadJson = new String(java.util.Base64.getUrlDecoder().decode(token.split("\\.")[1]));
 		// Check

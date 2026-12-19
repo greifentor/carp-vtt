@@ -33,21 +33,20 @@ import jakarta.inject.Named;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.WindowEvent;
+import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenuBar;
 import javax.swing.event.InternalFrameEvent;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 @Named
 public class ApplicationFrame
 	extends JFrame
 	implements CarpVttMenuBar.Observer, SimplifiedInternalFrameListener.Observer, SimplifiedWindowListener.Observer {
 
-	private static final Logger LOG = LogManager.getLogger(ApplicationFrame.class);
+	private static final Logger LOGGER = Logger.getLogger(ApplicationFrame.class.getName());
 
 	@Inject
 	private BinaryFileAccessPort binaryFileAccessPort;
@@ -137,7 +136,7 @@ public class ApplicationFrame
 		setLayout(new BorderLayout());
 		setContentPane(labelBackground);
 		setVisible(true);
-		LOG.info("post constructed");
+		LOGGER.info("post constructed");
 	}
 
 	public void showFrame() {
@@ -168,6 +167,7 @@ public class ApplicationFrame
 					if (newObject) {
 						selected.setOwner(userConfiguration.getUserId());
 						battleMapPartyScenarioService.updateBattleMapPartyScenario(selected);
+						LOGGER.info("new battle map party scenario saved");
 					}
 					new BattleMapJInternalFrame(
 						desktopPane,

@@ -4,9 +4,10 @@ import de.ollie.carp.vtt.core.service.exception.UploadException;
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionRemoveEvent;
 import de.ollie.carp.vtt.core.service.model.event.TokenPositionUpdateEvent;
 import de.ollie.carp.vtt.restclient.api.TokenPositionApi;
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
 import de.ollie.carp.vtt.restclient.mapper.TokenPositionDtoMapper;
 import de.ollie.carp.vtt.restclient.model.TokenMapDataDto;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
 import jakarta.inject.Named;
 import lombok.RequiredArgsConstructor;
 
@@ -15,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 public class TokenPositionClient {
 
 	private final BearerTokenGenerator bearerTokenGenerator;
-	private final RestClientConfiguration restClientConfiguration;
+	private final RestAndSecurityConfiguration restClientConfiguration;
 	private final TokenPositionDtoMapper tokenPositionDtoMapper;
 
 	public void removeTokenPosition(TokenPositionRemoveEvent tokenPositionRemoveEvent) {

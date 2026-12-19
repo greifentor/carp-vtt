@@ -37,19 +37,19 @@
         </createTable>
         <addPrimaryKey columnNames="ID" tableName="BATTLE_MAP"/>
         <createTable tableName="BATTLE_MAP_PARTY_SCENARIO">
-            <column name="BATTLE_MAP_ID" type="UUID">
+            <column name="BATTLE_MAP" type="UUID">
                 <constraints nullable="false"/>
             </column>
             <column name="OWNER" type="UUID">
                 <constraints nullable="false"/>
             </column>
-            <column name="SCENARIO_ID" type="UUID">
+            <column name="SCENARIO" type="UUID">
                 <constraints nullable="false"/>
             </column>
             <column name="ID" type="UUID">
                 <constraints nullable="false"/>
             </column>
-            <column name="PARTY_ID" type="UUID">
+            <column name="PARTY" type="UUID">
                 <constraints nullable="false"/>
             </column>
         </createTable>
@@ -134,9 +134,9 @@
         <addForeignKeyConstraint baseColumnNames="ID" baseTableName="DND_TOKEN_DATA" constraintName="FK_DND_TOKEN_DATA_ID_TO_TOKEN" referencedColumnNames="ID" referencedTableName="TOKEN"/>
         <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="PARTY" constraintName="FK_PARTY_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
         <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="BATTLE_MAP" constraintName="FK_BATTLE_MAP_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
-        <addForeignKeyConstraint baseColumnNames="BATTLE_MAP_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_BATTLE_MAP_ID_TO_BATTLE_MAP" referencedColumnNames="ID" referencedTableName="BATTLE_MAP"/>
-        <addForeignKeyConstraint baseColumnNames="SCENARIO_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_SCENARIO_ID_TO_SCENARIO" referencedColumnNames="ID" referencedTableName="SCENARIO"/>
-        <addForeignKeyConstraint baseColumnNames="PARTY_ID" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_PARTY_ID_TO_PARTY" referencedColumnNames="ID" referencedTableName="PARTY"/>
+        <addForeignKeyConstraint baseColumnNames="BATTLE_MAP" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_BATTLE_MAP_TO_BATTLE_MAP" referencedColumnNames="ID" referencedTableName="BATTLE_MAP"/>
+        <addForeignKeyConstraint baseColumnNames="SCENARIO" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_SCENARIO_TO_SCENARIO" referencedColumnNames="ID" referencedTableName="SCENARIO"/>
+        <addForeignKeyConstraint baseColumnNames="PARTY" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_PARTY_TO_PARTY" referencedColumnNames="ID" referencedTableName="PARTY"/>
         <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="BATTLE_MAP_PARTY_SCENARIO" constraintName="FK_BATTLE_MAP_PARTY_SCENARIO_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
         <addForeignKeyConstraint baseColumnNames="OWNER" baseTableName="SCENARIO" constraintName="FK_SCENARIO_OWNER_TO_USER" referencedColumnNames="ID" referencedTableName="USER"/>
         <addForeignKeyConstraint baseColumnNames="BATTLE_MAP_PARTY_SCENARIO" baseTableName="TOKEN_MAP_DATA" constraintName="FK_TOKEN_MAP_DATA_BATTLE_MAP_PARTY_SCENARIO_TO_BATTLE_MAP_PARTY_" referencedColumnNames="ID" referencedTableName="BATTLE_MAP_PARTY_SCENARIO"/>

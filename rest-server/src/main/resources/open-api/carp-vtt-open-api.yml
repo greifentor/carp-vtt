@@ -66,6 +66,96 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorDto'
+  /api/v1/battle-map/party/scenario/{battleMapPartyScenarioId}:
+    get:
+      tags:
+        - BattleMapPartyScenario
+      summary: Returns the battle map, party and scenario for the passed id.
+      operationId: getBattleMapPartyScenario
+      parameters:
+        - name: battleMapPartyScenarioId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Battle map image for the sceanrio, party and battle map combination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BattleMapPartyScenarioDto'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+    delete:
+      tags:
+        - BattleMapPartyScenario
+      summary: Deletes the battle map, party and scenario for the passed id.
+      operationId: removeBattleMapPartyScenario
+      parameters:
+        - name: battleMapPartyScenarioId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Battle map image for the sceanrio, party and battle map combination.
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+  /api/v1/battle-map/party/scenario:
+    put:
+      tags:
+        - BattleMapPartyScenario
+      summary: Updates the battle map, party and scenario for the passed id.
+      operationId: updateBattleMapPartyScenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BattleMapPartyScenarioDto'
+      responses:
+        '200':
+          description: Battle map image for the sceanrio, party and battle map combination.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BattleMapPartyScenarioDto'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
   /api/v1/images/{battleMapPartyScenarioId}:
     get:
       tags:
@@ -456,6 +546,35 @@ components:
           format: byte
           description: Base64-encoded image content
           example: "iVBORw0KGgoAAAANSUhEUgAA..."
+    BattleMapPartyScenarioDto:
+      type: object
+      required:
+        - id
+        - battleMapId
+        - ownerId
+        - partyId
+        - scenarioId
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        battleMapId:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        ownerId:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        partyId:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        scenarioId:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
     DndDataDto:
       type: object
       required:

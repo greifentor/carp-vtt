@@ -1,7 +1,7 @@
-package de.ollie.carp.vtt.restclient;
+package de.ollie.carp.vtt.security;
 
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
-import de.ollie.carp.vtt.restclient.port.JwtService;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
+import de.ollie.carp.vtt.security.port.JwtService;
 import jakarta.inject.Named;
 import lombok.RequiredArgsConstructor;
 
@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 public class BearerTokenGenerator {
 
 	private final JwtService jwtService;
-	private final RestClientConfiguration configuration;
+	private final RestAndSecurityConfiguration configuration;
 
 	public String create() {
 		return jwtService.generateToken(

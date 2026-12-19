@@ -2,7 +2,8 @@ package de.ollie.carp.vtt.restclient;
 
 import de.ollie.carp.vtt.core.service.exception.UploadException;
 import de.ollie.carp.vtt.restclient.api.UserRightsApi;
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
 import jakarta.inject.Named;
 import java.util.List;
 import java.util.UUID;
@@ -13,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 public class UserRightsClient {
 
 	private final BearerTokenGenerator bearerTokenGenerator;
-	private final RestClientConfiguration restClientConfiguration;
+	private final RestAndSecurityConfiguration restClientConfiguration;
 
 	public List<String> getUserRights(UUID userId) {
 		ApiClient client = new ApiClient();

@@ -24,6 +24,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
+import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -34,6 +35,8 @@ import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 public class BattleMapPartyScenarioSelectionDialog extends JDialog implements ActionListener {
+
+	private static final Logger LOGGER = Logger.getLogger(BattleMapPartyScenarioSelectionDialog.class.getName());
 
 	public interface Observer {
 		void battleMapSelected(BattleMapPartyScenario selected, boolean newObject);
@@ -173,10 +176,13 @@ public class BattleMapPartyScenarioSelectionDialog extends JDialog implements Ac
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == buttonCancel) {
+			LOGGER.fine("cancel button pressed");
 			cancel();
 		} else if (e.getSource() == buttonSelect) {
+			LOGGER.fine("select button pressed");
 			select();
 		} else if (e.getSource() == buttonUnselect) {
+			LOGGER.fine("unselect button pressed");
 			unselect();
 		}
 	}

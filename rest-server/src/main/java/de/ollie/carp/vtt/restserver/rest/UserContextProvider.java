@@ -14,7 +14,6 @@ public class UserContextProvider {
 
 	public static UserId getUserId() {
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-		System.out.println(auth);
 		if (auth instanceof JwtAuthenticationToken jwtAuth) {
 			Jwt jwt = jwtAuth.getToken();
 			return new UserId(UUID.fromString(jwt.getSubject()));

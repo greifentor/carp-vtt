@@ -78,9 +78,11 @@ classes:
       - name: service-override
         value: true
       - name: import
-        value: de.ollie.carp.vtt.core.service.model.TokenMapData 
+        value: de.ollie.carp.vtt.core.service.model.TokenMapData
       - name: import
         value: java.util.Optional
+      - name: rest-pushes
+        value: true
     attributes:
       - name: battleMap
         reference: true

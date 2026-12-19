@@ -29,4 +29,12 @@ public interface BattleMapPartyScenarioService {
 	BattleMapPartyScenario updateBattleMapPartyScenario(BattleMapPartyScenario toSave);
 
 	Optional<TokenMapData> findByBattleMapAndPartyAndScenario(BattleMap battleMap, Party party, Scenario scenario);
+
+	void updateAndPushBattleMapPartyScenario(BattleMapPartyScenario toSave);
+
+	void pushBattleMapPartyScenario(BattleMapPartyScenario toPush);
+
+	void pushDeleteBattleMapPartyScenario(UUID idToDelete);
+
+	void deleteAndPushDeleteBattleMapPartyScenario(UUID idToDelete);
 }

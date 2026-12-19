@@ -1,4 +1,4 @@
-package de.ollie.carp.vtt.restclient.port;
+package de.ollie.carp.vtt.security.port;
 
 import java.util.UUID;
 

@@ -6,6 +6,7 @@ import static de.ollie.carp.vtt.swing.SwingConstants.VGAP;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.core.service.model.PartyImpl;
 import de.ollie.carp.vtt.core.service.model.RuleSystem;
+import de.ollie.carp.vtt.core.shared.model.OwnerProvider;
 import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.component.ItemProvider;
 import de.ollie.carp.vtt.swing.component.edit.AbstractEditPanel;

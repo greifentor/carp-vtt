@@ -2,7 +2,8 @@ package de.ollie.carp.vtt.restclient;
 
 import de.ollie.carp.vtt.core.service.exception.UploadException;
 import de.ollie.carp.vtt.restclient.api.UnselectApi;
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
 import jakarta.inject.Named;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 public class UnselectClient {
 
 	private final BearerTokenGenerator bearerTokenGenerator;
-	private final RestClientConfiguration restClientConfiguration;
+	private final RestAndSecurityConfiguration restClientConfiguration;
 
 	public void unselect(UUID battleMapPartyScenarioId) {
 		ApiClient client = new ApiClient();

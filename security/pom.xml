@@ -35,8 +35,17 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aspectj</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<!-- Other Libraries -->
 		<dependency>
 			<groupId>jakarta.annotation</groupId>
 			<artifactId>jakarta.annotation-api</artifactId>
@@ -175,38 +184,6 @@
 						<inputGlob>src/test/java/**/*.java</inputGlob>
 					</inputGlobs>
 				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.openapitools</groupId>
-				<artifactId>openapi-generator-maven-plugin</artifactId>
-				<version>7.5.0</version>
-
-				<executions>
-					<execution>
-					<id>generate-battlemap-client</id>
-					<goals>
-						<goal>generate</goal>
-					</goals>
-
-					<configuration>
-						<!-- WICHTIG: Nur EIN generatorName -->
-						<generatorName>java</generatorName>
-						<library>okhttp-gson</library>
-
-						<inputSpec>${project.basedir}/../rest-server/src/main/resources/open-api/carp-vtt-open-api.yml</inputSpec>
-						<output>${project.build.directory}/generated-sources/openapi</output>
-
-						<!-- WICHTIG: Client-Package, NICHT Server-Package -->
-						<apiPackage>de.ollie.carp.vtt.restclient.api</apiPackage>
-						<modelPackage>de.ollie.carp.vtt.restclient.model</modelPackage>
-
-						<configOptions>
-						<dateLibrary>java8</dateLibrary>
-						<useJakartaEe>true</useJakartaEe>
-						</configOptions>
-					</configuration>
-					</execution>
-				</executions>
 			</plugin>
 		</plugins>
 	</build>

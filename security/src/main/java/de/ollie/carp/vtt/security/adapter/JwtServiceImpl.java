@@ -1,6 +1,6 @@
-package de.ollie.carp.vtt.restclient.adapter.security;
+package de.ollie.carp.vtt.security.adapter;
 
-import de.ollie.carp.vtt.restclient.port.JwtService;
+import de.ollie.carp.vtt.security.port.JwtService;
 import jakarta.inject.Named;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;

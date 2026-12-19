@@ -56,7 +56,8 @@ import ${Import};
 	#if ($Class.hasPropertyWithName("service-override"))@Inject #end
     #if ($Class.hasPropertyWithName("service-override"))protected#else private final#end ${ClassName}PersistencePort ${ClassNameAsAttribute}PersistencePort;
 	#if ($Class.hasPropertyWithName("rest-pushes"))
-	private final ${ClassName}WebPort ${ClassNameAsAttribute}WebPort;
+	#if ($Class.hasPropertyWithName("service-override"))@Inject #end
+	#if ($Class.hasPropertyWithName("service-override"))protected#else private final#end ${ClassName}WebPort ${ClassNameAsAttribute}WebPort;
 	#end
 
 	@Override

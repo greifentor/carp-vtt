@@ -1,6 +1,6 @@
 package de.ollie.carp.vtt.web.controller;
 
-import de.ollie.carp.vtt.restclient.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;

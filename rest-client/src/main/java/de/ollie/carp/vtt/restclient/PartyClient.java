@@ -3,9 +3,10 @@ package de.ollie.carp.vtt.restclient;
 import de.ollie.carp.vtt.core.service.exception.UploadException;
 import de.ollie.carp.vtt.core.service.model.Party;
 import de.ollie.carp.vtt.restclient.api.PartyApi;
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
 import de.ollie.carp.vtt.restclient.mapper.PartyDtoMapper;
 import de.ollie.carp.vtt.restclient.model.PartyDto;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
 import jakarta.inject.Named;
 import java.util.UUID;
 import lombok.Generated;
@@ -22,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 public class PartyClient {
 
 	private final BearerTokenGenerator bearerTokenGenerator;
-	private final RestClientConfiguration restClientConfiguration;
+	private final RestAndSecurityConfiguration restClientConfiguration;
 	private final PartyDtoMapper mapper;
 
 	public void updateParty(Party model) {

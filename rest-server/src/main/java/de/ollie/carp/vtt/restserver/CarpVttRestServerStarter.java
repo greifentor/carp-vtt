@@ -16,6 +16,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 		@ComponentScan("de.ollie.baselib.util.graphics"),
 		@ComponentScan("de.ollie.carp.vtt.restserver"),
 		@ComponentScan("de.ollie.carp.vtt.graphics.manager"),
+		@ComponentScan("de.ollie.carp.vtt.security.annotation"),
 	}
 )
 @EntityScan("de.ollie.carp.vtt.restserver.persistence.jpa.dbo")

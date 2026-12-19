@@ -3,9 +3,10 @@ package de.ollie.carp.vtt.restclient;
 import de.ollie.carp.vtt.core.service.exception.UploadException;
 import de.ollie.carp.vtt.core.service.model.event.TokenUpdateEvent;
 import de.ollie.carp.vtt.restclient.api.TokenApi;
-import de.ollie.carp.vtt.restclient.config.RestClientConfiguration;
 import de.ollie.carp.vtt.restclient.mapper.TokenDtoMapper;
 import de.ollie.carp.vtt.restclient.model.TokenDto;
+import de.ollie.carp.vtt.security.BearerTokenGenerator;
+import de.ollie.carp.vtt.security.config.RestAndSecurityConfiguration;
 import jakarta.inject.Named;
 import lombok.RequiredArgsConstructor;
 
@@ -14,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 public class TokenClient {
 
 	private final BearerTokenGenerator bearerTokenGenerator;
-	private final RestClientConfiguration restClientConfiguration;
+	private final RestAndSecurityConfiguration restClientConfiguration;
 	private final TokenDtoMapper tokenDtoMapper;
 
 	public void updateToken(TokenUpdateEvent tokenUpdateEvent) {

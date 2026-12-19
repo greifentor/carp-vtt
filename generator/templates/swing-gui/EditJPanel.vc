@@ -12,11 +12,17 @@ import de.ollie.carp.vtt.swing.UserContext;
 import de.ollie.carp.vtt.swing.UserContext;
 #end
 #foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValueReferencesOnly("editor-position"))
+#if (${Attribute.hasProperty("suppress-import")})
+#else
 import ${Properties.get("core-model-package")}.$Attribute.getTypeClassType().getName();
+#end
 #end
 #foreach($Attribute in $Class.getAttributesWithPropertySetSortedByPropertyValue("editor-position"))
 #if($Attribute.isTypeEnum() == true)
+#if (${Attribute.hasProperty("suppress-import")})
+#else
 import ${Properties.get("core-model-package")}.${Attribute.getTypeName()};
+#end
 #end
 #end
 import ${Properties.get("swing-gui-package")}.component.ItemProvider;
@@ -56,6 +62,9 @@ import java.util.List;
 import ${Properties.get("baselib")}.util.DateTimeUtil;
 #end
 
+#foreach($Import in ${Class.getPropertiesWithName("import")})
+import ${Import.getValue()};
+#end
 #foreach($Import in $Imports)
 import ${Import};
 #end
